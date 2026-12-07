@@ -152,7 +152,7 @@ ol.steps{padding-inline-start:20px;margin:6px 0;font-size:14px;line-height:1.7}
 <header>
   <div class="hrow">
     <h1 id="ttl"></h1>
-    <button class="hbtn sync" id="syncBtn"></button>
+    <button class="hbtn" id="cloudBtn" style="display:none"></button><button class="hbtn sync" id="syncBtn"></button>
     <button class="hbtn" id="langBtn"></button>
   </div>
   <div class="carsel" id="carChips"></div>
@@ -169,7 +169,12 @@ ol.steps{padding-inline-start:20px;margin:6px 0;font-size:14px;line-height:1.7}
 /* ================= texts ================= */
 const T={
 ar:{title:'صيانة السيارة',nLog:'السجل',nRem:'التذكيرات',nCost:'التكاليف',nSet:'الإعدادات',all:'الكل',
-newSvc:'صيانة جديدة',tSvc:'🔧 الصيانات',tCmp:'⚠️ الشكاوى',tIns:'🛡 التأمين',nextNotes:'ملاحظات للصيانة القادمة',nextNotesPh:'مثال: تغيير تيل الفرامل الخلفي، فحص صوت العفشة…',
+newSvc:'صيانة جديدة',reading:'⏳ جاري قراءة «{f}»…',noFile:'ماتمش اختيار ملف.',syncT:'☁️ المزامنة بين الموبايل والكمبيوتر (Google Drive)',syncHint:'أي تعديل على أي جهاز بيظهر على الجهاز التاني تلقائيًا لما يكون فيه إنترنت. البيانات بتتحفظ في Google Drive بتاعك.',
+syncUrl:'رابط السكريبت (Web app URL)',syncKey:'كلمة السر',syncConnect:'🔗 اتصال',syncNow:'🔄 مزامنة الآن',syncOff:'فصل المزامنة',syncOk:'متزامن',syncLast:'آخر مزامنة',syncBusy:'جاري المزامنة…',syncErrT:'تعذّرت المزامنة: ',syncPend:'{n} تعديل مستني إنترنت',syncGuide:'📖 طريقة الإعداد (مرة واحدة)',syncDone:'تمت المزامنة ✓',copyCode:'📋 انسخ الكود',copied:'اتنسخ ✓',wrongPw:'كلمة السر غلط',badUrl:'الرابط مش صحيح — لازم يبدأ بـ https://script.google.com/',
+g1:'على الكمبيوتر افتح <b>script.google.com</b> وادخل بحساب Google بتاعك، واضغط <b>New project</b> (مشروع جديد).',g2:'امسح أي كود موجود، واضغط <b>📋 انسخ الكود</b> هنا، والصقه مكانه.',g3:'في أول سطر غيّر <b>CHANGE-ME</b> لكلمة سر من اختيارك (نفس الكلمة هتكتبها في التطبيق). اضغط 💾 Save.',
+g4:'اضغط <b>Deploy ← New deployment</b>، واختار النوع <b>Web app</b>. خلّي <b>Execute as: Me</b> و <b>Who has access: Anyone</b>، واضغط <b>Deploy</b>.',g5:'هيطلب صلاحيات: <b>Authorize access</b> ← اختار حسابك ← لو ظهر «Google hasn’t verified this app» اضغط <b>Advanced</b> ← <b>Go to … (unsafe)</b> ← <b>Allow</b>. (ده السكريبت بتاعك أنت).',
+g6:'انسخ <b>Web app URL</b> والصقه هنا مع كلمة السر، واضغط <b>🔗 اتصال</b>. وكرر خطوة الاتصال دي على الموبايل بنفس الرابط وكلمة السر.',
+tSvc:'🔧 الصيانات',tCmp:'⚠️ الشكاوى',tIns:'🛡 التأمين',nextNotes:'ملاحظات للصيانة القادمة',nextNotesPh:'مثال: تغيير تيل الفرامل الخلفي، فحص صوت العفشة…',
 brand:'الماركة',carNotes:'ملاحظات السيارة (مثلاً: تغيير اللوحة في المرور، الشاسيه…)',model:'الموديل',year:'سنة الصنع',carPhoto:'صورة السيارة',editCar:'✏️ بيانات السيارة',otherBrand:'ماركة تانية؟ اكتبها',
 newCmp:'شكوى جديدة',editCmp:'تعديل الشكوى',cmp:'الشكوى',cmpPh:'اوصف المشكلة: صوت، لمبة، تسريب…',status:'الحالة',open:'مفتوحة',solved:'اتحلت',solution:'الحل / اللي اتعمل',solvedDate:'تاريخ الحل',markSolved:'✅ اتحلت',
 allSt:'الكل',noCmp:'مفيش شكاوى مسجلة.',cmpDelQ:'تحذف الشكوى دي؟',
@@ -200,7 +205,12 @@ wipe:'مسح كل البيانات من التطبيق',wipeQ:'هيتمسح كل
 km_u:'كم',cur:'ج.م',lang:'English',
 sugg:['تغيير زيت وفلتر','صيانة دورية','فلتر هواء','فلتر تكييف','فلتر بنزين','تيل فرامل أمامي','تيل فرامل خلفي','زيت فرامل','بطارية','إطارات','ترصيص وضبط زوايا','بوجيهات','مياه رادياتير','تكييف','غسيل']},
 en:{title:'Car Maintenance',nLog:'Log',nRem:'Reminders',nCost:'Costs',nSet:'Settings',all:'All',
-newSvc:'New service',tSvc:'🔧 Services',tCmp:'⚠️ Complaints',tIns:'🛡 Insurance',nextNotes:'Notes for next service',nextNotesPh:'e.g. replace rear brake pads, check suspension noise…',
+newSvc:'New service',reading:'⏳ Reading “{f}”…',noFile:'No file was chosen.',syncT:'☁️ Sync between phone and computer (Google Drive)',syncHint:'Any change on one device appears on the other automatically when online. Data is kept in your own Google Drive.',
+syncUrl:'Script link (Web app URL)',syncKey:'Password',syncConnect:'🔗 Connect',syncNow:'🔄 Sync now',syncOff:'Disconnect sync',syncOk:'Synced',syncLast:'Last sync',syncBusy:'Syncing…',syncErrT:'Sync failed: ',syncPend:'{n} changes waiting for internet',syncGuide:'📖 How to set up (one time)',syncDone:'Synced ✓',copyCode:'📋 Copy the code',copied:'Copied ✓',wrongPw:'Wrong password',badUrl:'Invalid link — it must start with https://script.google.com/',
+g1:'On the computer open <b>script.google.com</b>, sign in with your Google account and click <b>New project</b>.',g2:'Delete any code there, tap <b>📋 Copy the code</b> here and paste it.',g3:'In the first line change <b>CHANGE-ME</b> to a password of your choice (you type the same in the app). Click 💾 Save.',
+g4:'Click <b>Deploy → New deployment</b>, type <b>Web app</b>. Keep <b>Execute as: Me</b> and set <b>Who has access: Anyone</b>, then <b>Deploy</b>.',g5:'It asks for permission: <b>Authorize access</b> → pick your account → if “Google hasn’t verified this app” shows, click <b>Advanced</b> → <b>Go to … (unsafe)</b> → <b>Allow</b>. (It is your own script.)',
+g6:'Copy the <b>Web app URL</b>, paste it here with the password and tap <b>🔗 Connect</b>. Do the same connect step on the phone with the same link and password.',
+tSvc:'🔧 Services',tCmp:'⚠️ Complaints',tIns:'🛡 Insurance',nextNotes:'Notes for next service',nextNotesPh:'e.g. replace rear brake pads, check suspension noise…',
 brand:'Brand',carNotes:'Car notes (e.g. plate changed at traffic department, chassis no.…)',model:'Model',year:'Year',carPhoto:'Car photo',editCar:'✏️ Car details',otherBrand:'Other brand? Type it',
 newCmp:'New complaint',editCmp:'Edit complaint',cmp:'Complaint',cmpPh:'Describe the problem: noise, warning light, leak…',status:'Status',open:'Open',solved:'Solved',solution:'Solution / what was done',solvedDate:'Solved date',markSolved:'✅ Solved',
 allSt:'All',noCmp:'No complaints recorded.',cmpDelQ:'Delete this complaint?',
@@ -241,8 +251,10 @@ function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('carMain
 function tx(store,mode,fn){return new Promise((res,rej)=>{const x=db.transaction(store,mode);const s=x.objectStore(store);let out;const r=fn(s);if(r)r.onsuccess=()=>out=r.result;x.oncomplete=()=>res(out);x.onerror=()=>rej(x.error)})}
 const getAll=s=>tx(s,'readonly',st=>st.getAll());
 const getOne=(s,k)=>tx(s,'readonly',st=>st.get(k));
-const put=(s,v,k)=>tx(s,'readwrite',st=>k===undefined?st.put(v):st.put(v,k));
+let applying=false;
+const put=async(s,v,k)=>{const o=await tx(s,'readwrite',st=>k===undefined?st.put(v):st.put(v,k));if(s!=='meta'&&!applying&&typeof schedSync==='function')schedSync();return o};
 const del=(s,k)=>tx(s,'readwrite',st=>st.delete(k));
+const tomb=(s,o)=>put(s,{...o,deleted:true,updated:Date.now()});
 
 /* ================= state & helpers ================= */
 let cars=[],recs=[],view='log',carF=localStorage.getItem('cm_car')||'all',tblMode=localStorage.getItem('cm_tbl')==='1';
@@ -262,7 +274,7 @@ function toast(m,ms){const e=$('toast');e.textContent=m;e.style.display='block';
 const saveF=()=>localStorage.setItem('cm_f',JSON.stringify(F));
 const ICONS=[[/زيت|oil/i,'🛢️'],[/فرامل|brake/i,'🛑'],[/اطار|إطار|كاوتش|tyre|tire/i,'🛞'],[/بطاري|battery/i,'🔋'],[/تكييف|a\/c|air ?con/i,'❄️'],[/ترصيص|زوايا|alignment|balanc/i,'🎯'],[/بوجيه|spark/i,'⚡'],[/رادياتير|مياه|coolant/i,'💧'],[/غسيل|wash/i,'🫧'],[/فلتر|filter/i,'🌀'],[/كهرب|electric/i,'🔌'],[/سمكر|دوكو|body|paint/i,'🎨']];
 const ico=d=>(ICONS.find(([re])=>re.test(d||''))||[0,'🔧'])[1];
-async function load(){cars=await getAll('cars');recs=await getAll('records');cars.sort((a,b)=>a.name.localeCompare(b.name,lang));
+async function load(){cars=(await getAll('cars')).filter(c=>!c.deleted);const cid=new Set(cars.map(c=>c.id));recs=(await getAll('records')).filter(r=>!r.deleted&&cid.has(r.carId));cars.sort((a,b)=>a.name.localeCompare(b.name,lang));
  // migrate old single-photo / per-record photo arrays to named photo keys
  for(const r of recs){if(!Array.isArray(r.photoIds)){r.photoIds=[];if(r.hasPhoto){const v=await getOne('photos',r.id);const arr=Array.isArray(v)?v:(v?[v]:[]);
    for(let i=0;i<arr.length;i++){const k=`${r.id}_${i+1}.jpg`;await put('photos',arr[i],k);r.photoIds.push(k)}await del('photos',r.id)}
@@ -415,9 +427,9 @@ function drawList(){
  $('lst').querySelectorAll('[data-ed]').forEach(b=>b.onclick=e=>{e.stopPropagation();openForm(recs.find(r=>r.id===b.dataset.ed))});
  $('lst').querySelectorAll('[data-dl]').forEach(b=>b.onclick=e=>{e.stopPropagation();delRec(recs.find(r=>r.id===b.dataset.dl))})}
 async function delRec(r,after){if(!await confirmBox(t('delQ2',{d:esc(r.desc),dt:fmtD(r.date)})))return false;
- const copy=JSON.parse(JSON.stringify(r));await del('records',r.id);await load();markDirty(r.carId);render();if(after)after();
+ const copy=JSON.parse(JSON.stringify(r));await tomb('records',r);await load();markDirty(r.carId);render();if(after)after();
  const e=$('toast');e.innerHTML=`${t('deleted')} &nbsp; <button class="btn sm" id="undoB" style="background:#fff;color:#222">${t('undo')}</button>`;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',7000);
- $('undoB').onclick=async()=>{await put('records',copy);await load();markDirty(copy.carId);e.style.display='none';toast(t('undone'));render()};return true}
+ $('undoB').onclick=async()=>{await put('records',{...copy,deleted:false,updated:Date.now()});await load();markDirty(copy.carId);e.style.display='none';toast(t('undone'));render()};return true}
 
 /* ================= sheets (pop-up panels) ================= */
 function sheet(title,body,foot){const ov=document.createElement('div');ov.className='ov';
@@ -737,12 +749,13 @@ function rowsToRecs(rows){if(rows.length<2)return null;const head=rows[0].map(no
 
 /* ================= import into a car (asks how) ================= */
 function pickFile(accept){return new Promise(res=>{const fi=$('fileXlsx');fi.accept=accept||'.xlsx,.csv,.xls';fi.onchange=e=>{const f=e.target.files[0];e.target.value='';res(f||null)};fi.click()})}
-async function parseForImport(f){let sheets;try{sheets=await readAnyFile(f)}catch(err){toast(t('importErr')+err.message,5000);return null}
+async function parseForImport(f){toast(t('reading',{f:f.name}),8000);let sheets;try{sheets=await readAnyFile(f)}catch(err){toast(t('importErr')+err.message,5000);return null}
  const extras=parseExtras(sheets);sheets=sheets.filter(s=>!SPECIAL.test(s.name)).map(s=>({...s,p:rowsToRecs(s.rows)})).filter(s=>s.p&&s.p.list.length);
  if(!sheets.length){toast(t('noRows'),5000);return null}
  let s=sheets[0];if(sheets.length>1){const i=await ask(t('impT'),t('impSheet'),sheets.map((x,i)=>[i,`📄 ${x.name} (${x.p.list.length})`,'sec']));if(i==null)return null;s=sheets[i]}
  s.extras=extras;return s}
-async function importIntoCar(carId,f){
+async function importIntoCar(carId,f){try{await importIntoCar0(carId,f)}catch(e){toast(t('importErr')+(e.message||e),8000)}}
+async function importIntoCar0(carId,f){
  f=f||await pickFile();if(!f)return;const s=await parseForImport(f);if(!s)return;const c=cars.find(x=>x.id===carId);
  const has=recsOf(carId).length;
  let mode='add';if(has){mode=await ask(t('impT'),t('impInto',{f:esc(f.name),n:s.p.list.length,c:esc(c.name)})+(s.p.hasCar?`<br><span class="muted">${t('carCol')}</span>`:''),[['add',t('impAdd')],['rep',t('impRep'),'sec'],[null,t('cancel'),'sec']]);if(!mode)return}
@@ -750,9 +763,9 @@ async function importIntoCar(carId,f){
  toast(mode==='rep'||!has?t('replaced',{n:s.p.list.length,c:c.name}):t('imported',lastImp),4000);render()}
 let lastImp={a:0,u:0,s:0};
 async function saveImported(carId,list,mode){let a=0,u=0,s=0;
- if(mode==='rep'){for(const r of recsOf(carId))await del('records',r.id);await load()}
+ if(mode==='rep'){for(const r of recsOf(carId))await tomb('records',r);await load()}
  const used=new Set(recs.map(r=>r.id));
- for(const x of list){const v={...x,carId,id:x.id||''};
+ for(const x of list){const v={...x,carId,id:x.id||'',deleted:false,updated:Date.now()};
   let ex=v.id?recs.find(r=>r.id===v.id):null;
   if(!ex&&mode!=='rep')ex=recsOf(carId).find(r=>r.date===v.date&&norm(r.desc)===norm(v.desc)&&String(r.km)===String(v.km));
   if(ex&&ex.carId!==carId&&mode==='rep')ex=null;
@@ -781,7 +794,8 @@ async function applyCar(c,v){const out={...c,...v,updated:Date.now()};delete out
  if(v._ph!==undefined){if(v._ph){const k=`car_${c.id}_${Date.now().toString(36)}.jpg`;await put('photos',v._ph,k);await writePhotoFile(k,v._ph);out.photo=k}else out.photo=''}
  out.complaints=c.complaints||[];out.insurance=c.insurance||[];await put('cars',out);await load();markDirty(c.id);return out}
 async function addCar(){const v=await carForm();if(!v)return null;const c=await applyCar({id:uid()},v);carF=c.id;localStorage.setItem('cm_car',carF);markDirty(c.id);render();return c}
-async function addCarFromFile(){const f=await pickFile();if(!f)return;const s=await parseForImport(f);if(!s)return;
+async function addCarFromFile(){try{await addCarFromFile0()}catch(e){toast(t('importErr')+(e.message||e),8000)}}
+async function addCarFromFile0(){const f=await pickFile();if(!f)return;const s=await parseForImport(f);if(!s)return;
  const def=f.name.replace(/\.(xlsx|xls|csv)$/i,'');let name=cars.some(c=>norm(c.name)===norm(def))?'':def;
  toast(`📄 ${f.name} — ${t('recsOf',{n:s.p.list.length})}`,4000);const v=await carForm({name},t('addCarX'));
  if(!v)return;const c=await applyCar(applyExtras({id:uid()},{...s.extras,info:undefined}),v);
@@ -794,9 +808,9 @@ let fileMeta=JSON.parse(localStorage.getItem('cm_fm')||'{}'); // carId -> {name,
 let pend=new Set(JSON.parse(localStorage.getItem('cm_pend')||'[]')); // cars changed while folder was closed
 const saveMeta=()=>{localStorage.setItem('cm_fm',JSON.stringify(fileMeta));localStorage.setItem('cm_pend',JSON.stringify([...pend]))};
 function markDirty(carId){if(!carId)return;if(!dir)return;if(!dirOk){pend.add(carId);saveMeta();return}dirty.add(carId);clearTimeout(dirtyT);dirtyT=setTimeout(flush,700);shell()}
-async function flush(){if(!dirOk)return;let err=null;
+async function flush(){if(!dirOk)return;let err=null;try{await dir.queryPermission({mode:'readwrite'});for await(const _ of dir.keys())break}catch(e){dirOk=false;toast('📁 '+t('folderNeed'),6000);render();return}
  for(const id of[...dirty]){const c=cars.find(x=>x.id===id);try{
-   if(!c){if(fileMeta[id]){try{await dir.removeEntry(fileMeta[id].name)}catch(e){}delete fileMeta[id]}dirty.delete(id);continue}
+   if(!c){if(fileMeta[id]){const nm=fileMeta[id].name;if(!cars.some(x=>fileSafe(x.name)+'.xlsx'===nm)){try{await dir.removeEntry(nm)}catch(e){}}delete fileMeta[id]}dirty.delete(id);continue}
    const name=fileSafe(c.name)+'.xlsx';const fh=await dir.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(carXlsx(id));await w.close();
    const old=fileMeta[id];if(old&&old.name!==name){try{await dir.removeEntry(old.name)}catch(e){}}
    fileMeta[id]={name,lm:(await fh.getFile()).lastModified};dirty.delete(id);pend.delete(id)}catch(e){err=c?c.name:id}}
@@ -804,7 +818,8 @@ async function flush(){if(!dirOk)return;let err=null;
  shell();if(view==='set')vSet()}
 async function writePhotoFile(k,dataURL){if(!dir||!dirOk)return;try{const pd=await dir.getDirectoryHandle('photos',{create:true});const fh=await pd.getFileHandle(k,{create:true});const w=await fh.createWritable();await w.write(await (await fetch(dataURL)).blob());await w.close()}catch(e){}}
 async function getPhoto(k){let v=await getOne('photos',k);if(v)return v;if(dir&&dirOk){try{const pd=await dir.getDirectoryHandle('photos');const f=await (await pd.getFileHandle(k)).getFile();
- v=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});await put('photos',v,k);return v}catch(e){}}return null}
+ v=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});await put('photos',v,k);return v}catch(e){}}
+ if(SY.url&&navigator.onLine){try{const r=await api({action:'getPhoto',id:k});if(r.data){applying=true;await put('photos',r.data,k);applying=false;writePhotoFile(k,r.data);return r.data}}catch(e){applying=false}}return null}
 async function loadFolder(quiet){let n=0;const seen=new Set();
  for await(const[name,h]of dir.entries()){if(h.kind!=='file'||!/\.xlsx$/i.test(name)||name.startsWith('~$')||name.startsWith('_'))continue;
   try{const file=await h.getFile();const sheets=await readXlsxAll(await file.arrayBuffer());const p=sheets.filter(s=>!SPECIAL.test(s.name)).map(s=>rowsToRecs(s.rows)).find(Boolean);if(!p)continue;const ex=parseExtras(sheets);
@@ -815,9 +830,11 @@ async function loadFolder(quiet){let n=0;const seen=new Set();
    seen.add(car.id);n++;
    if(pend.has(car.id)){dirty.add(car.id);continue} // app has newer changes -> write them to the file
    if(!p.hasId){try{const od=await dir.getDirectoryHandle('_original',{create:true});const bh=await od.getFileHandle(name,{create:true});const w=await bh.createWritable();await w.write(file);await w.close()}catch(e){}}
-   for(const r of recs.filter(r=>r.carId===car.id))await del('records',r.id);
-   const used=new Set();let missing=!p.hasId;
-   for(const x of p.list){let id=x.id;if(!id||used.has(id)){id=uid();missing=true}used.add(id);await put('records',{...x,id,carId:car.id})}
+   const allR=await getAll('records');const tombs=new Set(allR.filter(r=>r.deleted).map(r=>r.id));const old=new Map(allR.filter(r=>!r.deleted&&r.carId===car.id).map(r=>[r.id,r]));
+   const used=new Set();let missing=!p.hasId;const K=r=>JSON.stringify([r.date,r.km,r.desc,r.cost,r.place,r.notes,r.nextDate,r.nextKm,r.nextNotes||'',r.items,r.photoIds]);
+   for(const x of p.list){let id=x.id;if(!id||used.has(id)){id=uid();missing=true}used.add(id);if(tombs.has(id))continue;
+    const o=old.get(id);let rec={...x,id,carId:car.id};if(!o||K(o)!==K(rec))rec.updated=Date.now();else rec.updated=o.updated;old.delete(id);await put('records',rec)}
+   if(p.hasId)for(const o of old.values())await tomb('records',o);
    fileMeta[car.id]={name,lm:file.lastModified};if(missing)dirty.add(car.id);
    recs=await getAll('records')}catch(e){}}
  for(const c of cars)if(!seen.has(c.id))dirty.add(c.id);
@@ -831,11 +848,69 @@ async function pickFolder(){try{const d=await showDirectoryPicker({id:'car-maint
 async function reopenFolder(){try{dirOk=(await dir.requestPermission({mode:'readwrite'}))==='granted';if(dirOk)await loadFolder();else render()}catch(e){toast(e.message,5000)}}
 async function dirInit(){if(!hasDir)return;try{dir=await getOne('meta','dir')||null}catch(e){dir=null}
  if(dir){try{dirOk=(await dir.queryPermission({mode:'readwrite'}))==='granted'}catch(e){dirOk=false}if(dirOk)await loadFolder(true)}}
-async function checkExternal(){if(!dir||!dirOk||dirty.size)return;let changed=false;
+async function checkExternal(){if(!dir||!dirOk||dirty.size||document.querySelector('.ov'))return;let changed=false;
  for(const id in fileMeta){try{const f=await (await dir.getFileHandle(fileMeta[id].name)).getFile();if(f.lastModified>fileMeta[id].lm+1){changed=true;break}}catch(e){}}
  if(changed)await loadFolder(true)}
 function folderBanner(){return hasDir&&dir&&!dirOk?`<button class="btn wide" id="bnr" style="margin-bottom:10px;padding:14px">${t('reopen')}<br><small style="font-weight:normal">${t('folderNeed')}</small></button>`:''}
 function bindBanner(){const b=$('bnr');if(b)b.onclick=reopenFolder}
+
+
+/* ================= cloud sync (Google Drive via Apps Script) ================= */
+const SERVER_CODE="// Car Maintenance \u2013 sync server (Google Apps Script). Keeps the app's data in your Google Drive.\n// 1) Change the password below (any word you like, also typed in the app).\nconst PASSWORD = 'CHANGE-ME';\nconst FOLDER = 'Car Maintenance Sync';\n\nfunction doGet() { return out({ ok: true, app: 'car-maintenance-sync' }); }\n\nfunction doPost(e) {\n  let req;\n  try { req = JSON.parse(e.postData.contents); } catch (x) { return out({ error: 'bad request' }); }\n  if (req.key !== PASSWORD) return out({ error: 'wrong password' });\n  try {\n    if (req.action === 'ping') return out({ ok: true });\n    if (req.action === 'sync') return out(sync(req));\n    if (req.action === 'putPhoto') return out(putPhoto(req));\n    if (req.action === 'getPhoto') return out(getPhoto(req));\n    return out({ error: 'unknown action' });\n  } catch (x) { return out({ error: String(x) }); }\n}\n\nfunction out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }\nfunction folder() { const it = DriveApp.getFoldersByName(FOLDER); return it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER); }\nfunction sub(name) { const f = folder(); const it = f.getFoldersByName(name); return it.hasNext() ? it.next() : f.createFolder(name); }\nfunction dataFile() { const f = folder(); const it = f.getFilesByName('data.json'); return it.hasNext() ? it.next() : f.createFile('data.json', '{\"cars\":{},\"records\":{}}', 'application/json'); }\n\nfunction sync(req) {\n  const lock = LockService.getScriptLock(); lock.waitLock(30000);\n  try {\n    const file = dataFile();\n    const text = file.getBlob().getDataAsString() || '{}';\n    const db = JSON.parse(text); db.cars = db.cars || {}; db.records = db.records || {};\n    let now = Date.now(); if (db.last && now <= db.last) now = db.last + 1;\n    let changed = false;\n    ['cars', 'records'].forEach(function (k) {\n      (req[k] || []).forEach(function (it) {\n        const ex = db[k][it.id];\n        if (!ex || (it.updated || 0) > (ex.updated || 0)) { it.srv = now; db[k][it.id] = it; changed = true; }\n      });\n    });\n    if (changed) {\n      const day = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');\n      if (db.backupDay !== day && text.length > 30) { sub('backups').createFile('data-' + day + '.json', text, 'application/json'); db.backupDay = day; }\n      db.last = now; file.setContent(JSON.stringify(db));\n    }\n    const since = req.since || 0;\n    const pick = function (k) { return Object.keys(db[k]).map(function (id) { return db[k][id]; }).filter(function (x) { return (x.srv || 0) > since; }); };\n    return { now: db.last || 0, cars: pick('cars'), records: pick('records') };\n  } finally { lock.releaseLock(); }\n}\n\nfunction putPhoto(req) {\n  const f = sub('photos'); if (f.getFilesByName(req.id).hasNext()) return { ok: true };\n  const m = String(req.data).match(/^data:(.*?);base64,(.*)$/); if (!m) return { error: 'bad photo' };\n  f.createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), m[1], req.id)); return { ok: true };\n}\n\nfunction getPhoto(req) {\n  const it = sub('photos').getFilesByName(req.id); if (!it.hasNext()) return { data: null };\n  const b = it.next().getBlob(); return { data: 'data:' + b.getContentType() + ';base64,' + Utilities.base64Encode(b.getBytes()) };\n}\n";
+let SY=JSON.parse(localStorage.getItem('cm_sync')||'{}');SY={url:'',key:'',since:0,push:0,last:0,up:[],...SY};
+const saveSY=()=>localStorage.setItem('cm_sync',JSON.stringify(SY));
+let syncing=false,syncAgain=false,syncT,syncErr='';
+async function api(body){const r=await fetch(SY.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:SY.key,...body})});
+ const j=await r.json();if(j.error)throw new Error(j.error==='wrong password'?t('wrongPw'):j.error);return j}
+function schedSync(ms){if(!SY.url)return;clearTimeout(syncT);syncT=setTimeout(doSync,ms||2500);cloudBadge()}
+async function pendingCount(){const a=[...await getAll('cars'),...await getAll('records')];return a.filter(x=>(x.updated||0)>SY.push).length}
+async function doSync(quiet){if(!SY.url)return;if(!navigator.onLine){cloudBadge();return}if(syncing){syncAgain=true;return}syncing=true;syncErr='';cloudBadge();
+ try{const start=Date.now();const allC=await getAll('cars'),allR=await getAll('records');
+  const strip=o=>{const x={...o};delete x.srv;return x};
+  const res=await api({action:'sync',since:SY.since,cars:allC.filter(x=>(x.updated||0)>SY.push).map(strip),records:allR.filter(x=>(x.updated||0)>SY.push).map(r=>({...strip(r),_car:carName(r.carId)}))});
+  SY.push=start;const touched=new Set();applying=true;
+  try{for(const c of res.cars||[]){const l=allC.find(x=>x.id===c.id);if(!l||(c.updated||0)>(l.updated||0)){await put('cars',c);touched.add(c.id)}}
+   for(const r of res.records||[]){delete r._car;const l=allR.find(x=>x.id===r.id);if(!l||(r.updated||0)>(l.updated||0)){await put('records',r);touched.add(r.carId);if(l&&l.carId!==r.carId)touched.add(l.carId)}}}finally{applying=false}
+  SY.since=Math.max(SY.since,res.now||0);SY.last=Date.now();saveSY();
+  await load();if(await dedupeCars())touched.add('*');
+  // photos: upload new ones, download missing ones
+  const keys=[...new Set([...recs.flatMap(r=>r.photoIds||[]),...cars.flatMap(c=>[c.photo,...(c.insurance||[]).flatMap(x=>x.photoIds||[])]).filter(Boolean)])];
+  const up=new Set(SY.up);let n=0;
+  for(const k of keys){if(up.has(k))continue;const v=await getOne('photos',k);if(v){await api({action:'putPhoto',id:k,data:v});up.add(k);if(++n>=25)break}}
+  SY.up=[...up];saveSY();
+  let d=0;for(const k of keys){if(d>=25)break;if(!(await getOne('photos',k))){d++;await getPhoto(k)}}
+  if(touched.size){(touched.has('*')?cars.map(c=>c.id):[...touched]).forEach(markDirty);render()}
+  if(!quiet&&touched.size)toast(t('syncDone'))}
+ catch(e){syncErr=e.message||String(e)}
+ syncing=false;cloudBadge();if(view==='set')vSet();if(syncAgain){syncAgain=false;schedSync(500)}}
+async function dedupeCars(){const groups={};for(const c of cars)(groups[norm(c.name)]=groups[norm(c.name)]||[]).push(c);let ch=false;
+ for(const g of Object.values(groups)){if(g.length<2)continue;g.sort((a,b)=>a.id<b.id?-1:1);const keep=g[0];
+  for(const o of g.slice(1)){for(const r of recs.filter(r=>r.carId===o.id))await put('records',{...r,carId:keep.id,updated:Date.now()});
+   const ids=new Set((keep.complaints||[]).map(x=>x.id));keep.complaints=[...(keep.complaints||[]),...(o.complaints||[]).filter(x=>!ids.has(x.id))];
+   const iid=new Set((keep.insurance||[]).map(x=>x.id));keep.insurance=[...(keep.insurance||[]),...(o.insurance||[]).filter(x=>!iid.has(x.id))];
+   for(const k of['brand','model','year','plate','photo','notes'])if(!keep[k]&&o[k])keep[k]=o[k];
+   await tomb('cars',o);if(carF===o.id)carF=keep.id;ch=true}
+  if(ch){keep.updated=Date.now();await put('cars',keep)}}
+ if(ch)await load();return ch}
+async function cloudBadge(){const b=$('cloudBtn');if(!b)return;if(!SY.url){b.style.display='none';return}b.style.display='';
+ if(syncing){b.innerHTML='<span class="spin">⟳</span> ☁️';return}
+ const pc=await pendingCount();b.innerHTML=syncErr?'⚠️ ☁️':!navigator.onLine?`📴 ☁️${pc?' '+pc:''}`:pc?`⟳ ☁️ ${pc}`:'✓ ☁️';
+ b.title=syncErr?t('syncErrT')+syncErr:pc?t('syncPend',{n:pc}):t('syncOk')}
+function syncSection(){return`<div class="setsec"><h2>${t('syncT')}</h2><p class="muted" style="margin-top:0">${t('syncHint')}</p>
+ ${SY.url?`<p style="margin:4px 0">${syncErr?`⚠️ <span class="err-t">${t('syncErrT')}${esc(syncErr)}</span>`:`✅ ${t('syncOk')}`}<br><span class="muted">${t('syncLast')}: <span class="ltr">${SY.last?new Date(SY.last).toLocaleString('en-GB'):'-'}</span></span></p>
+  <div class="row"><button class="btn sm" id="bSyncNow">${t('syncNow')}</button><button class="btn red sm" id="bSyncOff">${t('syncOff')}</button></div>`
+ :`<div class="f"><label>${t('syncUrl')}</label><input id="sU" type="url" placeholder="https://script.google.com/macros/s/…/exec"></div>
+  <div class="f"><label>${t('syncKey')}</label><input id="sK" type="password"></div>
+  <div class="row"><button class="btn" id="bSyncGo">${t('syncConnect')}</button><button class="btn sec" id="bGuide">${t('syncGuide')}</button></div>`}</div>`}
+function bindSync(){const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+ on('bSyncNow',()=>doSync());on('bSyncOff',async()=>{if(!await confirmBox(t('syncOff')+'?',t('syncOff')))return;SY={url:'',key:'',since:0,push:0,last:0,up:[]};saveSY();cloudBadge();vSet()});
+ on('bGuide',openGuide);
+ on('bSyncGo',async()=>{const u=$('sU').value.trim(),k=$('sK').value;if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)){toast(t('badUrl'),5000);return}
+  SY={...SY,url:u,key:k,since:0,push:0,last:0,up:[]};try{await api({action:'ping'})}catch(e){SY.url='';toast(t('syncErrT')+e.message,6000);return}
+  saveSY();await doSync();vSet()})}
+function openGuide(){const s=sheet(t('syncGuide'),`<ol class="steps">${['g1','g2','g3','g4','g5','g6'].map(k=>`<li>${t(k)}</li>`).join('')}</ol>
+ <button class="btn wide" id="cpC">${t('copyCode')}</button><textarea readonly style="margin-top:10px;height:140px;font-family:monospace;font-size:11px;direction:ltr">${esc(SERVER_CODE)}</textarea>`,'');
+ s.$('#cpC').onclick=async()=>{try{await navigator.clipboard.writeText(SERVER_CODE)}catch(e){const ta=s.$('textarea');ta.select();document.execCommand('copy')}toast(t('copied'))}}
 
 /* ================= settings ================= */
 function vSet(){
@@ -845,24 +920,24 @@ function vSet(){
    !dirOk?`<button class="btn wide" id="bRe" style="padding:14px">${t('reopen')}</button>`:
    `<p style="margin:4px 0">✅ ${t('folderOk')}: <b>${esc(dir.name)}</b><br><span class="muted">${t('savedAt')}: <span class="ltr">${lastSave?new Date(lastSave).toLocaleString('en-GB'):'-'}</span></span></p>
    <div class="row"><button class="btn sm" id="bSv">${t('saveNow')}</button><button class="btn sec sm" id="bRr">${t('reread')}</button><button class="btn sec sm" id="bPick">${t('changeFolder')}</button></div>`}</div>`;
- $('main').innerHTML=fold+`<div class="setsec"><h2>${t('cars')}</h2>
+ $('main').innerHTML=syncSection()+fold+`<div class="setsec"><h2>${t('cars')}</h2>
   ${cars.map(c=>`<div class="carrow" style="flex-direction:column;align-items:stretch"><div class="row sp"><div><b style="font-size:16px">🚗 ${esc(c.name)}</b>${c.plate?` <span class="muted">(${esc(c.plate)})</span>`:''}</div><span class="muted">${t('recsOf',{n:recsOf(c.id).length})}</span></div>
    <div class="qk">${[['ren','editCar'],['imp','impCar'],['exp','expCar'],['clr','clrCar'],['del','delCar']].map(([a,k])=>`<button data-ca="${a}" data-id="${c.id}">${t(k)}</button>`).join('')}</div></div>`).join('')}
   <div class="row" style="margin-top:12px"><button class="btn" id="bAdd">${t('addCar')}</button><button class="btn sec" id="bAddX">${t('addCarX')}</button></div></div>
   ${cars.length>1?`<div class="setsec"><h2>${t('excelT')}</h2><button class="btn sec wide" id="bExpAll">${t('expAll')}</button></div>`:''}
   <div class="setsec"><h2>${t('backupT')}</h2><div class="row"><button class="btn sec" id="bExJ">${t('exportJ')}</button><button class="btn sec" id="bImJ">${t('importJ')}</button></div></div>
   <div class="setsec"><button class="btn red sm" id="bWipe">${t('wipe')}</button></div>`;
- const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+ bindSync();const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
  on('bPick',pickFolder);on('bRe',reopenFolder);on('bSv',()=>{cars.forEach(c=>dirty.add(c.id));flush()});on('bRr',()=>loadFolder());
  on('bAdd',addCar);on('bAddX',addCarFromFile);on('bExJ',exportJson);on('bImJ',()=>$('fileJson').click());
  on('bExpAll',()=>download(buildXlsx(cars.map(c=>({name:c.name,rows:carRows(c.id)}))),`Car_Maintenance_${stamp()}.xlsx`));
- on('bWipe',async()=>{if(!await confirmBox(t('wipeQ')))return;for(const s of['cars','records','photos'])await tx(s,'readwrite',st=>st.clear());await load();render()});
+ on('bWipe',async()=>{if(!await confirmBox(t('wipeQ')))return;for(const s of['cars','records','photos'])await tx(s,'readwrite',st=>st.clear());SY.since=0;SY.push=0;SY.up=[];saveSY();await load();render()});
  document.querySelectorAll('[data-ca]').forEach(b=>b.onclick=async()=>{const c=cars.find(x=>x.id===b.dataset.id),a=b.dataset.ca,n=recsOf(c.id).length;
   if(a==='imp')await importIntoCar(c.id);
   if(a==='exp')download(carXlsx(c.id),`${fileSafe(c.name)}_${stamp()}.xlsx`);
   if(a==='ren'){const v=await carForm(c);if(v){await applyCar(c,v);render()}}
-  if(a==='clr'){if(!n||!await confirmBox(t('clrQ',{c:esc(c.name),n}),t('clrCar')))return;for(const r of recsOf(c.id))await del('records',r.id);await load();markDirty(c.id);render()}
-  if(a==='del'){if(!await confirmBox(t('delCarQ',{c:esc(c.name),n})))return;for(const r of recsOf(c.id))await del('records',r.id);await del('cars',c.id);await load();markDirty(c.id);render()}})}
+  if(a==='clr'){if(!n||!await confirmBox(t('clrQ',{c:esc(c.name),n}),t('clrCar')))return;for(const r of recsOf(c.id))await tomb('records',r);await load();markDirty(c.id);render()}
+  if(a==='del'){if(!await confirmBox(t('delCarQ',{c:esc(c.name),n})))return;for(const r of recsOf(c.id))await tomb('records',r);await tomb('cars',c);await load();markDirty(c.id);render()}})}
 
 /* ================= full backup ================= */
 const allPhotoKeys=()=>[...recs.flatMap(r=>r.photoIds||[]),...cars.flatMap(c=>[c.photo,...(c.insurance||[]).flatMap(x=>x.photoIds||[])]).filter(Boolean)];
@@ -874,7 +949,7 @@ $('fileJson').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(
   for(const r0 of d.records||[]){const r={...r0,carId:map[r0.carId]||r0.carId};
    if(!Array.isArray(r.photoIds)){r.photoIds=[];const v=d.photos&&d.photos[r.id];const arr=Array.isArray(v)?v:(v?[v]:[]);arr.forEach((p,i)=>{const k=`${r.id}_${i+1}.jpg`;d.photos[k]=p;r.photoIds.push(k)})}
    delete r.hasPhoto;delete r.nPhotos;const ex=recs.find(x=>x.id===r.id);
-   if(!ex){await put('records',r);a++}else if((r.updated||0)>(ex.updated||0)){await put('records',r);u++}else{s++;continue}
+   if(!ex){await put('records',{...r,deleted:false,updated:Date.now()});a++}else if((r.updated||0)>(ex.updated||0)){await put('records',{...r,updated:Date.now()});u++}else{s++;continue}
    for(const k of r.photoIds)if(d.photos&&d.photos[k]){await put('photos',d.photos[k],k);await writePhotoFile(k,d.photos[k])}}
   for(const k in (d.photos||{}))if(/^(car_|ins_)/.test(k)){await put('photos',d.photos[k],k);await writePhotoFile(k,d.photos[k])}
   await load();cars.forEach(c=>markDirty(c.id));toast(t('imported',{a,u,s}),4000);render()}catch(err){toast(t('importErr')+err.message,5000)}};
@@ -883,9 +958,10 @@ $('fileJson').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(
 $('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('cm_lang',lang);render();if(dir&&dirOk){cars.forEach(c=>dirty.add(c.id));clearTimeout(dirtyT);dirtyT=setTimeout(flush,500)}};
 $('syncBtn').onclick=()=>{if(dir&&!dirOk)reopenFolder();else{view='set';render()}};
 $('fab').onclick=()=>openForm();
-addEventListener('focus',()=>checkExternal());document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkExternal()});
+$('cloudBtn').onclick=()=>{if(SY.url)doSync();};addEventListener('online',()=>schedSync(300));addEventListener('offline',()=>cloudBadge());setInterval(()=>{if(!document.hidden)doSync(true)},120000);
+addEventListener('focus',()=>{checkExternal();schedSync(800)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkExternal()});
 addEventListener('error',e=>{const m=$('main');if(m&&!m.innerHTML.trim())m.innerHTML=`<div class="empty">⚠️ ${esc(e.message||'Error')}</div>`});
-(async()=>{await openDB();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});await load();render();await dirInit();render();
+(async()=>{await openDB();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});await load();render();await dirInit();render();cloudBadge();doSync(true);
  if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})})();
 </script>
 </body>
