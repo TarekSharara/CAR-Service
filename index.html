@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f4c81">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="صيانة السيارة">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>صيانة السيارة | Car Maintenance</title>
+<style>
+:root{--pri:#0f4c81;--pri2:#e8f0f8;--acc:#f5a623;--bg:#f4f6f9;--card:#fff;--txt:#1d2733;--mut:#6b7785;--bd:#dde3ea;--red:#c62828;--redbg:#fdecea;--org:#b26a00;--orgbg:#fff4e0;--grn:#2e7d32;--grnbg:#e8f5e9}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:Calibri,Arial,"Segoe UI",Tahoma,sans-serif;font-size:16px}
+[dir=rtl] body{font-family:Arial,Tahoma,sans-serif}
+header{background:var(--pri);color:#fff;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+header{flex-wrap:nowrap}
+header select{max-width:42vw;width:auto}
+header select,header button{font:inherit;font-size:14px;border:0;border-radius:8px;padding:6px 10px}
+header button{background:rgba(255,255,255,.18);color:#fff;cursor:pointer}
+nav{display:flex;background:#fff;border-bottom:1px solid var(--bd);position:sticky;top:var(--hh,52px);z-index:4;overflow-x:auto}
+nav button{flex:1;min-width:76px;font:inherit;font-size:14px;border:0;background:none;padding:11px 6px;color:var(--mut);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--pri);border-bottom-color:var(--pri);font-weight:bold}
+.badge{display:inline-block;background:var(--red);color:#fff;border-radius:10px;font-size:11px;padding:0 6px;margin-inline-start:4px;vertical-align:middle}
+main{max-width:900px;margin:0 auto;padding:12px 12px 90px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.rec{display:grid;grid-template-columns:1fr auto;gap:4px 10px;cursor:pointer}
+.rec .d{font-weight:bold;font-size:16px}
+.rec .c{font-weight:bold;color:var(--pri);white-space:nowrap}
+.rec .m{color:var(--mut);font-size:14px}
+.rec .n{grid-column:1/-1;font-size:14px;color:#444;white-space:pre-wrap}
+.tag{display:inline-block;font-size:12px;background:var(--pri2);color:var(--pri);border-radius:6px;padding:1px 7px;margin-inline-end:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px}
+@media(max-width:520px){.grid3{grid-template-columns:1fr 1fr}.grid3>div:first-child{grid-column:1/-1}}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--txt)}
+textarea{min-height:64px;resize:vertical}
+input[type=number],input[type=date]{direction:ltr;text-align:start}
+.btn{font:inherit;font-size:15px;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;background:var(--pri);color:#fff}
+.btn.sec{background:var(--pri2);color:var(--pri)}
+.btn.red{background:var(--redbg);color:var(--red)}
+.btn.sm{font-size:13px;padding:6px 10px}
+.btn:disabled{opacity:.5}
+h2{font-size:17px;margin:4px 0 10px;color:var(--pri)}
+h3{font-size:15px;margin:14px 0 6px}
+.muted{color:var(--mut);font-size:13px}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.fab{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline-end:18px;width:58px;height:58px;border-radius:50%;background:var(--acc);color:#fff;font-size:32px;border:0;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer;z-index:6}
+.rem{border-inline-start:5px solid var(--grn)}
+.rem.due{border-inline-start-color:var(--acc);background:var(--orgbg)}
+.rem.over{border-inline-start-color:var(--red);background:var(--redbg)}
+.st{font-size:13px;font-weight:bold}
+.rem.over .st{color:var(--red)}.rem.due .st{color:var(--org)}.rem.ok .st{color:var(--grn)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--bd);text-align:start}
+th{color:var(--mut);font-weight:normal;font-size:13px}
+td.num{text-align:end;direction:ltr;font-variant-numeric:tabular-nums}
+[dir=rtl] td.num{text-align:left}
+.big{font-size:26px;font-weight:bold;color:var(--pri)}
+.bar{height:8px;background:var(--pri2);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:20;padding:12px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:14px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:16px}
+.modal img{max-width:100%;border-radius:8px}
+.thumb{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--bd);cursor:pointer}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;display:none;max-width:90%}
+.ltr{direction:ltr;unicode-bidi:embed}
+.off{display:inline-block;width:9px;height:9px;border-radius:50%;background:#7fdc7f}
+.off.no{background:#ff9a9a}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <h1 id="ttl"></h1>
+  <span class="off" id="net" title=""></span>
+  <select id="carSel" aria-label="car"></select>
+  <button id="langBtn">English</button>
+</header>
+<nav id="nav">
+  <button data-v="list"></button>
+  <button data-v="rem"></button>
+  <button data-v="stats"></button>
+  <button data-v="data"></button>
+</nav>
+<main id="main"></main>
+<button class="fab" id="fab" title="+">+</button>
+
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileXlsx" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden>
+<input type="file" id="fileJson" accept=".json,application/json" hidden>
+
+<script>
+'use strict';
+/* ================= i18n ================= */
+const T={
+ar:{title:'صيانة السيارة',list:'السجل',rem:'التذكيرات',stats:'التكاليف',data:'البيانات',allCars:'كل السيارات',
+add:'إضافة صيانة',edit:'تعديل صيانة',car:'السيارة',date:'التاريخ',km:'الكيلومتر',desc:'بيان الصيانة',cost:'التكلفة',place:'المكان',notes:'ملاحظات',
+nextDate:'تاريخ الصيانة القادمة',nextKm:'كيلومتر الصيانة القادمة',nextHdr:'الصيانة القادمة (اختياري)',photo:'صورة الفاتورة',addPhoto:'إضافة / تصوير الفاتورة',removePhoto:'حذف الصورة',
+save:'حفظ',cancel:'إلغاء',del:'حذف',close:'إغلاق',confirmDel:'هل تريد حذف هذا السجل نهائيًا؟',search:'بحث…',noRecs:'لا توجد سجلات بعد. اضغط + لإضافة أول صيانة.',
+needCar:'أضف سيارة أولاً من صفحة «البيانات».',needFields:'التاريخ وبيان الصيانة مطلوبان.',saved:'تم الحفظ',deleted:'تم الحذف',
+cars:'السيارات',carName:'اسم السيارة',plate:'رقم اللوحة',addCar:'إضافة سيارة',carHasRecs:'لا يمكن حذف سيارة لها سجلات.',carExists:'يوجد سيارة بنفس الاسم.',
+excel:'ملف Excel',exportX:'تصدير إلى Excel',importX:'استيراد من Excel',exportHint:'التصدير يحفظ كل البيانات (بدون الصور) في ملف .xlsx. على الجهاز الآخر اضغط «استيراد» واختر الملف — السجلات الموجودة تُحدَّث ولا تتكرر.',
+backup:'نسخة احتياطية كاملة (مع الصور)',exportJ:'تصدير نسخة كاملة',importJ:'استيراد نسخة كاملة',backupHint:'ملف .json يشمل صور الفواتير. استخدمه لنقل كل شيء لجهاز آخر أو للحفظ الاحتياطي.',
+imported:'تم الاستيراد: {a} جديد، {u} تم تحديثه، {s} بدون تغيير',importErr:'تعذّر قراءة الملف: ',noRows:'لم أجد صفوفًا في الملف. تأكد أن الصف الأول به عناوين الأعمدة.',
+total:'الإجمالي',count:'عدد مرات الصيانة',byYear:'حسب السنة',byDesc:'حسب بيان الصيانة',byPlace:'حسب المكان',byCar:'حسب السيارة',year:'السنة',
+noRem:'لا توجد تذكيرات. عند إضافة صيانة، اكتب «تاريخ/كيلومتر الصيانة القادمة» لتظهر هنا.',overdue:'متأخرة',dueSoon:'قريبًا',ok:'في الموعد',
+curKm:'آخر كيلومتر مسجل',daysLeft:'باقي {n} يوم',daysOver:'متأخرة {n} يوم',kmLeft:'باقي {n} كم',kmOver:'متأخرة {n} كم',lastDone:'آخر مرة',
+storage:'البيانات محفوظة على هذا الجهاز فقط (تعمل بدون إنترنت). انقلها للجهاز الآخر بملف Excel أو النسخة الكاملة.',
+wipe:'مسح كل البيانات من هذا الجهاز',wipeQ:'سيتم مسح كل السيارات والسجلات والصور من هذا الجهاز. هل أنت متأكد؟ (صدّر نسخة أولاً)',
+online:'متصل',offline:'غير متصل — التطبيق يعمل عادي',lastExport:'آخر تصدير',never:'لم يتم',
+sugg:['تغيير زيت وفلتر','فلتر هواء','فلتر تكييف','فلتر بنزين','تيل فرامل أمامي','تيل فرامل خلفي','زيت فرامل','بطارية','إطارات','ترصيص وضبط زوايا','بوجيهات','مياه رادياتير','صيانة دورية','تكييف','غسيل'],
+km_u:'كم',cur:'ج.م',from:'من',to:'إلى',kmFrom:'من كيلومتر',svc:'الخدمة',allSvc:'كل الخدمات',kmTo:'إلى كيلومتر',period:'الفترة',pAll:'كل الفترات',pThisY:'هذه السنة',pLastY:'السنة الماضية',p12:'آخر 12 شهر',p6:'آخر 6 أشهر',p3:'آخر 3 أشهر',pCustom:'فترة مخصصة',clear:'مسح الفلتر',noMatch:'لا توجد صيانة تطابق الفلتر.',showPhoto:'عرض الفاتورة',recs:'سجل'},
+en:{title:'Car Maintenance',list:'Log',rem:'Reminders',stats:'Costs',data:'Data',allCars:'All cars',
+add:'Add service',edit:'Edit service',car:'Car',date:'Date',km:'Kilometers',desc:'Service description',cost:'Cost',place:'Place',notes:'Notes',
+nextDate:'Next service date',nextKm:'Next service km',nextHdr:'Next service (optional)',photo:'Invoice photo',addPhoto:'Add / take invoice photo',removePhoto:'Remove photo',
+save:'Save',cancel:'Cancel',del:'Delete',close:'Close',confirmDel:'Delete this record permanently?',search:'Search…',noRecs:'No records yet. Tap + to add the first service.',
+needCar:'Add a car first from the “Data” page.',needFields:'Date and description are required.',saved:'Saved',deleted:'Deleted',
+cars:'Cars',carName:'Car name',plate:'Plate number',addCar:'Add car',carHasRecs:'Cannot delete a car that has records.',carExists:'A car with this name already exists.',
+excel:'Excel file',exportX:'Export to Excel',importX:'Import from Excel',exportHint:'Export saves all data (without photos) to an .xlsx file. On the other device tap “Import” and pick the file — existing records are updated, not duplicated.',
+backup:'Full backup (with photos)',exportJ:'Export full backup',importJ:'Import full backup',backupHint:'A .json file that includes invoice photos. Use it to move everything to another device or as a backup.',
+imported:'Imported: {a} new, {u} updated, {s} unchanged',importErr:'Could not read the file: ',noRows:'No rows found. Make sure row 1 has the column headers.',
+total:'Total',count:'Number of services',byYear:'By year',byDesc:'By description',byPlace:'By place',byCar:'By car',year:'Year',
+noRem:'No reminders. When adding a service, fill “Next service date/km” and it will show here.',overdue:'Overdue',dueSoon:'Due soon',ok:'On track',
+curKm:'Last recorded km',daysLeft:'{n} days left',daysOver:'{n} days overdue',kmLeft:'{n} km left',kmOver:'{n} km overdue',lastDone:'Last done',
+storage:'Data is saved on this device only (works offline). Move it to your other device with the Excel file or the full backup.',
+wipe:'Erase all data on this device',wipeQ:'All cars, records and photos on this device will be erased. Are you sure? (Export a backup first)',
+online:'Online',offline:'Offline — the app works normally',lastExport:'Last export',never:'Never',
+sugg:['Oil & filter change','Air filter','Cabin (A/C) filter','Fuel filter','Front brake pads','Rear brake pads','Brake fluid','Battery','Tyres','Wheel alignment & balancing','Spark plugs','Coolant','Periodic service','Air conditioning','Car wash'],
+km_u:'km',cur:'EGP',from:'From',to:'To',kmFrom:'From km',svc:'Service',allSvc:'All services',kmTo:'To km',period:'Period',pAll:'All dates',pThisY:'This year',pLastY:'Last year',p12:'Last 12 months',p6:'Last 6 months',p3:'Last 3 months',pCustom:'Custom range',clear:'Clear filter',noMatch:'No services match the filter.',showPhoto:'View invoice',recs:'records'}};
+let lang=localStorage.getItem('cm_lang')||'ar';
+const t=(k,o)=>{let s=T[lang][k];if(o)for(const x in o)s=s.replace('{'+x+'}',o[x]);return s};
+
+/* ================= IndexedDB ================= */
+let db;
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('carMaint',1);
+ r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('cars',{keyPath:'id'});d.createObjectStore('records',{keyPath:'id'});d.createObjectStore('photos')};
+ r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error)})}
+function tx(store,mode,fn){return new Promise((res,rej)=>{const x=db.transaction(store,mode);const s=x.objectStore(store);let out;const r=fn(s);if(r)r.onsuccess=()=>out=r.result;x.oncomplete=()=>res(out);x.onerror=()=>rej(x.error)})}
+const getAll=s=>tx(s,'readonly',st=>st.getAll());
+const put=(s,v,k)=>tx(s,'readwrite',st=>k===undefined?st.put(v):st.put(v,k));
+const del=(s,k)=>tx(s,'readwrite',st=>st.delete(k));
+const getOne=(s,k)=>tx(s,'readonly',st=>st.get(k));
+const getAllKeys=s=>tx(s,'readonly',st=>st.getAllKeys());
+
+/* ================= state ================= */
+let sF=localStorage.getItem('cm_svc')||'';
+let kFrom=localStorage.getItem('cm_kf')||'',kTo=localStorage.getItem('cm_kt')||'';
+let dFrom=localStorage.getItem('cm_from')||'',dTo=localStorage.getItem('cm_to')||'',preset=localStorage.getItem('cm_preset')||'all';
+let cars=[],recs=[],view='list',carF=localStorage.getItem('cm_car')||'all',q='';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=()=>new Date().toISOString().slice(0,10);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtN=n=>(n===''||n==null||isNaN(n))?'':Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const carName=id=>(cars.find(c=>c.id===id)||{}).name||'?';
+function toast(m){const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3200)}
+async function load(){cars=await getAll('cars');recs=await getAll('records');cars.sort((a,b)=>a.name.localeCompare(b.name))}
+
+/* ================= render shell ================= */
+function shell(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.title=t('title');$('ttl').textContent=t('title');$('langBtn').textContent=lang==='ar'?'English':'عربي';
+ const s=$('carSel');s.innerHTML=`<option value="all">${t('allCars')}</option>`+cars.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+ if(carF!=='all'&&!cars.find(c=>c.id===carF))carF='all';s.value=carF;
+ const nRem=reminders().filter(r=>r.st!=='ok').length;
+ document.querySelectorAll('nav button').forEach(b=>{b.innerHTML=t(b.dataset.v)+(b.dataset.v==='rem'&&nRem?`<span class="badge">${nRem}</span>`:'');b.classList.toggle('on',b.dataset.v===view)});
+ const on=navigator.onLine;$('net').className='off'+(on?'':' no');$('net').title=on?t('online'):t('offline');
+ document.documentElement.style.setProperty('--hh',$('hdr').offsetHeight+'px');
+ $('fab').style.display=(view==='list'||view==='rem')?'block':'none';
+}
+function render(){shell();({list:vList,rem:vRem,stats:vStats,data:vData})[view]()}
+const filtered=()=>recs.filter(r=>(carF==='all'||r.carId===carF)&&(!dFrom||(r.date||'')>=dFrom)&&(!dTo||(r.date||'')<=dTo)&&(!sF||norm(r.desc)===sF)&&(kFrom===''||(r.km!==''&&r.km!=null&&+r.km>=+kFrom))&&(kTo===''||(r.km!==''&&r.km!=null&&+r.km<=+kTo)));
+function setPreset(v){preset=v;const d=new Date(),y=d.getFullYear(),iso=x=>x.toISOString().slice(0,10);
+ const back=m=>{const x=new Date(d);x.setMonth(x.getMonth()-m);return iso(x)};
+ if(v==='all'){dFrom='';dTo=''}else if(v==='thisY'){dFrom=y+'-01-01';dTo=y+'-12-31'}else if(v==='lastY'){dFrom=(y-1)+'-01-01';dTo=(y-1)+'-12-31'}
+ else if(v==='12'||v==='6'||v==='3'){dFrom=back(+v);dTo=today()}
+ saveF()}
+function saveF(){localStorage.setItem('cm_svc',sF);localStorage.setItem('cm_kf',kFrom);localStorage.setItem('cm_kt',kTo);localStorage.setItem('cm_from',dFrom);localStorage.setItem('cm_to',dTo);localStorage.setItem('cm_preset',preset)}
+function dateBar(){const sv={};for(const r of recs)if((carF==='all'||r.carId===carF)&&r.desc){const k=norm(r.desc);if(!sv[k])sv[k]=r.desc}
+ const svl=Object.entries(sv).sort((a,b)=>a[1].localeCompare(b[1],lang));
+ return`<div class="card" style="padding:10px 12px"><div style="margin-bottom:8px"><label>${t('svc')}</label><select id="fSvc"><option value="">${t('allSvc')}</option>${svl.map(([k,v])=>`<option value="${esc(k)}" ${sF===k?'selected':''}>${esc(v)}</option>`).join('')}${sF&&!sv[sF]?`<option value="${esc(sF)}" selected>${esc(sF)}</option>`:''}</select></div><div class="grid3">
+ <div><label>${t('period')}</label><select id="fPre">${[['all','pAll'],['thisY','pThisY'],['lastY','pLastY'],['12','p12'],['6','p6'],['3','p3'],['custom','pCustom']].map(([v,k])=>`<option value="${v}" ${preset===v?'selected':''}>${t(k)}</option>`).join('')}</select></div>
+ <div><label>${t('from')}</label><input type="date" id="fFrom" value="${dFrom}"></div>
+ <div><label>${t('to')}</label><input type="date" id="fTo" value="${dTo}"></div></div>
+ <div class="grid2" style="margin-top:8px;grid-template-columns:1fr 1fr"><div><label>${t('kmFrom')}</label><input type="number" inputmode="numeric" id="fKF" value="${kFrom}" placeholder="0"></div>
+ <div><label>${t('kmTo')}</label><input type="number" inputmode="numeric" id="fKT" value="${kTo}" placeholder="∞"></div></div>
+ ${dFrom||dTo||kFrom!==''||kTo!==''||sF?`<button class="btn sec sm" id="fClr" style="margin-top:8px">✕ ${t('clear')}</button>`:''}</div>`}
+function bindDateBar(){$('fPre').onchange=e=>{setPreset(e.target.value);render()};
+ $('fFrom').onchange=e=>{dFrom=e.target.value;preset='custom';saveF();render()};
+ $('fTo').onchange=e=>{dTo=e.target.value;preset='custom';saveF();render()};
+ $('fSvc').onchange=e=>{sF=e.target.value;saveF();render()};
+ $('fKF').onchange=e=>{kFrom=num(e.target.value);saveF();render()};
+ $('fKT').onchange=e=>{kTo=num(e.target.value);saveF();render()};
+ if($('fClr'))$('fClr').onclick=()=>{sF='';kFrom='';kTo='';setPreset('all');render()}}
+
+/* ================= list ================= */
+function vList(){
+ let rs=filtered();const qq=q.trim().toLowerCase();
+ if(qq)rs=rs.filter(r=>[r.desc,r.place,r.notes,r.date,String(r.km),carName(r.carId)].join(' ').toLowerCase().includes(qq));
+ rs.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.km||0)-(a.km||0));
+ const sum=rs.reduce((s,r)=>s+(+r.cost||0),0);
+ $('main').innerHTML=dateBar()+`<div class="row" style="margin-bottom:10px"><input id="q" placeholder="${t('search')}" value="${esc(q)}" style="flex:1"></div>
+ ${rs.length?`<div class="muted" style="margin:0 2px 8px">${rs.length} ${t('recs')} — ${t('total')}: <b class="ltr">${fmtN(sum)}</b> ${t('cur')}</div>`:''}
+ ${rs.length?rs.map(r=>`<div class="card rec" data-id="${r.id}">
+   <div class="d">${esc(r.desc)}</div><div class="c ltr">${r.cost!==''&&r.cost!=null?fmtN(r.cost)+' '+t('cur'):''}</div>
+   <div class="m" style="grid-column:1/-1"><span class="ltr">${esc(r.date)}</span>${r.km?` · <span class="ltr">${fmtN(r.km)} ${t('km_u')}</span>`:''}${r.place?' · '+esc(r.place):''}
+   ${carF==='all'&&cars.length>1?` <span class="tag">${esc(carName(r.carId))}</span>`:''}${r.hasPhoto?' 🧾':''}</div>
+   ${r.notes?`<div class="n">${esc(r.notes)}</div>`:''}</div>`).join(''):`<div class="empty">${!cars.length?t('needCar'):(dFrom||dTo||kFrom!==''||kTo!==''||sF||qq)?t('noMatch'):t('noRecs')}</div>`}`;
+ bindDateBar();
+ const qi=$('q');qi.oninput=()=>{q=qi.value;const p=qi.selectionStart;vList();const n=$('q');n.focus();n.setSelectionRange(p,p)};
+ document.querySelectorAll('.rec').forEach(e=>e.onclick=()=>form(recs.find(r=>r.id===e.dataset.id)));
+}
+
+/* ================= form ================= */
+let pendingPhoto; // undefined=no change, null=remove, string=new dataURL
+async function form(r){
+ if(!cars.length){toast(t('needCar'));view='data';render();return}
+ const isNew=!r;r=r||{carId:carF!=='all'?carF:cars[0].id,date:today(),km:'',desc:'',cost:'',place:'',notes:'',nextDate:'',nextKm:''};
+ pendingPhoto=undefined;
+ const places=[...new Set(recs.map(x=>x.place).filter(Boolean))];
+ const descs=[...new Set([...recs.map(x=>x.desc).filter(Boolean),...T[lang].sugg])];
+ const photo=r.hasPhoto?await getOne('photos',r.id):null;
+ $('mbox').innerHTML=`<h2>${isNew?t('add'):t('edit')}</h2>
+ <div class="grid2">
+  <div><label>${t('car')}</label><select id="fCar">${cars.map(c=>`<option value="${c.id}" ${c.id===r.carId?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
+  <div><label>${t('date')} *</label><input type="date" id="fDate" value="${esc(r.date)}"></div>
+  <div><label>${t('km')}</label><input type="number" inputmode="numeric" id="fKm" value="${esc(r.km)}"></div>
+  <div><label>${t('cost')} (${t('cur')})</label><input type="number" inputmode="decimal" step="any" id="fCost" value="${esc(r.cost)}"></div>
+ </div>
+ <div style="margin-top:10px"><label>${t('desc')} *</label><input id="fDesc" list="dlDesc" value="${esc(r.desc)}"><datalist id="dlDesc">${descs.map(d=>`<option value="${esc(d)}">`).join('')}</datalist></div>
+ <div style="margin-top:10px"><label>${t('place')}</label><input id="fPlace" list="dlPlace" value="${esc(r.place)}"><datalist id="dlPlace">${places.map(d=>`<option value="${esc(d)}">`).join('')}</datalist></div>
+ <div style="margin-top:10px"><label>${t('notes')}</label><textarea id="fNotes">${esc(r.notes)}</textarea></div>
+ <h3>${t('nextHdr')}</h3>
+ <div class="grid2">
+  <div><label>${t('nextDate')}</label><input type="date" id="fND" value="${esc(r.nextDate)}"></div>
+  <div><label>${t('nextKm')}</label><input type="number" inputmode="numeric" id="fNK" value="${esc(r.nextKm)}"></div>
+ </div>
+ <h3>${t('photo')}</h3>
+ <div class="row" id="phWrap">${photo?`<img class="thumb" id="phImg" src="${photo}">`:''}
+  <label class="btn sec sm" style="margin:0;color:var(--pri)">${t('addPhoto')}<input type="file" id="fPh" accept="image/*" hidden></label>
+  <button class="btn red sm" id="phDel" style="${photo?'':'display:none'}">${t('removePhoto')}</button></div>
+ <div class="row" style="margin-top:16px;justify-content:space-between">
+  <div class="row"><button class="btn" id="bSave">${t('save')}</button><button class="btn sec" id="bCancel">${t('cancel')}</button></div>
+  ${isNew?'':`<button class="btn red" id="bDel">${t('del')}</button>`}</div>`;
+ $('modal').classList.add('on');
+ $('bCancel').onclick=closeModal;
+ $('fPh').onchange=async e=>{const f=e.target.files[0];if(!f)return;pendingPhoto=await shrink(f);showThumb(pendingPhoto)};
+ $('phDel').onclick=()=>{pendingPhoto=null;const i=$('phImg');if(i)i.remove();$('phDel').style.display='none'};
+ if($('phImg'))$('phImg').onclick=()=>viewImg($('phImg').src);
+ if(!isNew)$('bDel').onclick=async()=>{if(!confirm(t('confirmDel')))return;await del('records',r.id);await del('photos',r.id);await load();closeModal();toast(t('deleted'));render()};
+ $('bSave').onclick=async()=>{
+  const v={...r,id:r.id||uid(),carId:$('fCar').value,date:$('fDate').value,km:num($('fKm').value),cost:num($('fCost').value),desc:$('fDesc').value.trim(),
+   place:$('fPlace').value.trim(),notes:$('fNotes').value.trim(),nextDate:$('fND').value,nextKm:num($('fNK').value),updated:Date.now()};
+  if(!v.date||!v.desc){toast(t('needFields'));return}
+  if(pendingPhoto){await put('photos',pendingPhoto,v.id);v.hasPhoto=true}
+  else if(pendingPhoto===null){await del('photos',v.id);v.hasPhoto=false}
+  await put('records',v);await load();closeModal();toast(t('saved'));render()};
+}
+function showThumb(src){let i=$('phImg');if(!i){i=document.createElement('img');i.className='thumb';i.id='phImg';$('phWrap').prepend(i)}i.src=src;i.onclick=()=>viewImg(src);$('phDel').style.display=''}
+const num=v=>{if(v===''||v==null)return'';const n=Number(String(v).replace(/[,\s]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));return isNaN(n)?'':n};
+function shrink(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const M=1400;let w=im.width,h=im.height;if(w>M||h>M){const k=M/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
+ const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);res(c.toDataURL('image/jpeg',.72))};im.onerror=rej;im.src=fr.result};fr.readAsDataURL(file)})}
+function viewImg(src){const w=document.createElement('div');w.className='modal on';w.style.zIndex=25;w.innerHTML=`<div class="box" style="text-align:center"><img src="${src}"><div style="margin-top:10px"><button class="btn sec">${t('close')}</button></div></div>`;w.onclick=()=>w.remove();document.body.appendChild(w)}
+function closeModal(){$('modal').classList.remove('on')}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+
+/* ================= reminders ================= */
+function curKm(carId){return recs.filter(r=>r.carId===carId).reduce((m,r)=>Math.max(m,+r.km||0),0)}
+function reminders(){
+ const latest={};
+ for(const r of recs){const k=r.carId+'|'+r.desc.trim().toLowerCase();const p=latest[k];if(!p||(r.date||'')>(p.date||'')||((r.date||'')===(p.date||'')&&(+r.km||0)>(+p.km||0)))latest[k]=r}
+ const out=[];const td=new Date(today());
+ for(const r of Object.values(latest)){if(!r.nextDate&&r.nextKm==='')continue;if(carF!=='all'&&r.carId!==carF)continue;
+  let st='ok',bits=[],score=1e9;
+  if(r.nextDate){const d=Math.round((new Date(r.nextDate)-td)/864e5);score=Math.min(score,d*30);if(d<0){st='over';bits.push(t('daysOver',{n:-d}))}else{if(d<=30&&st!=='over')st='due';bits.push(t('daysLeft',{n:d}))}}
+  if(r.nextKm!==''&&r.nextKm!=null){const ck=curKm(r.carId),left=r.nextKm-ck;score=Math.min(score,left);if(left<0){st='over';bits.push(t('kmOver',{n:fmtN(-left)}))}else{if(left<=1000&&st!=='over')st='due';bits.push(t('kmLeft',{n:fmtN(left)}))}}
+  out.push({r,st,bits,score})}
+ const rank={over:0,due:1,ok:2};return out.sort((a,b)=>rank[a.st]-rank[b.st]||a.score-b.score)}
+function vRem(){
+ const rs=reminders();
+ const kmInfo=(carF==='all'?cars:cars.filter(c=>c.id===carF)).map(c=>`<span class="tag">${esc(c.name)}: <span class="ltr">${fmtN(curKm(c.id))}</span> ${t('km_u')}</span>`).join(' ');
+ $('main').innerHTML=`<div class="muted" style="margin-bottom:8px">${t('curKm')}: ${kmInfo||'-'}</div>`+(rs.length?rs.map(x=>`<div class="card rem ${x.st}" data-id="${x.r.id}" style="cursor:pointer">
+  <div class="row" style="justify-content:space-between"><b>${esc(x.r.desc)}</b><span class="st">${t(x.st==='over'?'overdue':x.st==='due'?'dueSoon':'ok')}</span></div>
+  <div class="m muted">${cars.length>1?`<span class="tag">${esc(carName(x.r.carId))}</span>`:''}${x.r.nextDate?`<span class="ltr">${esc(x.r.nextDate)}</span>`:''}${x.r.nextDate&&x.r.nextKm!==''?' · ':''}${x.r.nextKm!==''?`<span class="ltr">${fmtN(x.r.nextKm)} ${t('km_u')}</span>`:''}</div>
+  <div style="font-size:14px;margin-top:3px">${x.bits.join(' — ')}</div>
+  <div class="muted">${t('lastDone')}: <span class="ltr">${esc(x.r.date)}</span>${x.r.km?` · <span class="ltr">${fmtN(x.r.km)} ${t('km_u')}</span>`:''}</div></div>`).join(''):`<div class="empty">${t('noRem')}</div>`);
+ document.querySelectorAll('.rem').forEach(e=>e.onclick=()=>form(recs.find(r=>r.id===e.dataset.id)));
+}
+
+/* ================= stats ================= */
+function group(rs,keyFn){const m={};for(const r of rs){const k=keyFn(r)||'—';m[k]=m[k]||{n:0,s:0};m[k].n++;m[k].s+=(+r.cost||0)}return Object.entries(m)}
+function tbl(title,rows,max){if(!rows.length)return'';return`<div class="card"><h3 style="margin-top:0">${title}</h3><table><tr><th></th><th style="text-align:end">${t('count')}</th><th style="text-align:end">${t('cost')}</th></tr>
+ ${rows.map(([k,v])=>`<tr><td>${esc(k)}<div class="bar"><i style="width:${max?Math.round(v.s/max*100):0}%"></i></div></td><td class="num">${v.n}</td><td class="num">${fmtN(v.s)}</td></tr>`).join('')}</table></div>`}
+function vStats(){
+ const rs=filtered();const sum=rs.reduce((s,r)=>s+(+r.cost||0),0);
+ const yrs=group(rs,r=>(r.date||'').slice(0,4)).sort((a,b)=>b[0].localeCompare(a[0]));
+ const ds=group(rs,r=>r.desc).sort((a,b)=>b[1].s-a[1].s);
+ const ps=group(rs,r=>r.place).sort((a,b)=>b[1].s-a[1].s);
+ const cs=carF==='all'&&cars.length>1?group(rs,r=>carName(r.carId)).sort((a,b)=>b[1].s-a[1].s):[];
+ const mx=a=>Math.max(0,...a.map(x=>x[1].s));
+ $('main').innerHTML=dateBar()+`<div class="card grid2"><div><div class="muted">${t('total')}</div><div class="big ltr">${fmtN(sum)} <small style="font-size:14px">${t('cur')}</small></div></div>
+ <div><div class="muted">${t('count')}</div><div class="big">${rs.length}</div></div></div>
+ ${tbl(t('byCar'),cs,mx(cs))}${tbl(t('byYear'),yrs,mx(yrs))}${tbl(t('byDesc'),ds,mx(ds))}${tbl(t('byPlace'),ps,mx(ps))}`;
+ bindDateBar();
+}
+
+/* ================= data page ================= */
+function vData(){
+ const le=localStorage.getItem('cm_lastExport');
+ $('main').innerHTML=`<div class="card"><h2>${t('cars')}</h2>
+  ${cars.map(c=>`<div class="row" style="border-bottom:1px solid var(--bd);padding:7px 0;justify-content:space-between"><div><b>${esc(c.name)}</b>${c.plate?` <span class="muted">(${esc(c.plate)})</span>`:''} <span class="muted">— ${recs.filter(r=>r.carId===c.id).length} ${t('recs')}</span></div>
+   <div class="row"><button class="btn sec sm" data-ec="${c.id}">✎</button><button class="btn red sm" data-dc="${c.id}">✕</button></div></div>`).join('')}
+  <div class="grid2" style="margin-top:10px"><input id="cName" placeholder="${t('carName')}"><input id="cPlate" placeholder="${t('plate')}"></div>
+  <button class="btn" id="bAddCar" style="margin-top:8px">${t('addCar')}</button></div>
+ <div class="card"><h2>${t('excel')}</h2><p class="muted">${t('exportHint')}</p>
+  <div class="row"><button class="btn" id="bExX">⬇ ${t('exportX')}</button><button class="btn sec" id="bImX">⬆ ${t('importX')}</button></div>
+  <p class="muted">${t('lastExport')}: <span class="ltr">${le?new Date(+le).toLocaleString('en-GB'):t('never')}</span></p></div>
+ <div class="card"><h2>${t('backup')}</h2><p class="muted">${t('backupHint')}</p>
+  <div class="row"><button class="btn" id="bExJ">⬇ ${t('exportJ')}</button><button class="btn sec" id="bImJ">⬆ ${t('importJ')}</button></div></div>
+ <div class="card"><p class="muted" style="margin-top:0">ℹ️ ${t('storage')}</p><button class="btn red sm" id="bWipe">${t('wipe')}</button></div>`;
+ $('bAddCar').onclick=async()=>{const n=$('cName').value.trim();if(!n)return;if(cars.find(c=>c.name.toLowerCase()===n.toLowerCase())){toast(t('carExists'));return}
+  await put('cars',{id:uid(),name:n,plate:$('cPlate').value.trim(),updated:Date.now()});await load();render()};
+ document.querySelectorAll('[data-dc]').forEach(b=>b.onclick=async()=>{const id=b.dataset.dc;if(recs.some(r=>r.carId===id)){toast(t('carHasRecs'));return}if(!confirm(t('del')+'?'))return;await del('cars',id);await load();render()});
+ document.querySelectorAll('[data-ec]').forEach(b=>b.onclick=async()=>{const c=cars.find(x=>x.id===b.dataset.ec);const n=prompt(t('carName'),c.name);if(n===null||!n.trim())return;const p=prompt(t('plate'),c.plate||'');
+  await put('cars',{...c,name:n.trim(),plate:p===null?c.plate:p.trim(),updated:Date.now()});await load();render()});
+ $('bExX').onclick=exportXlsx;$('bImX').onclick=()=>$('fileXlsx').click();
+ $('bExJ').onclick=exportJson;$('bImJ').onclick=()=>$('fileJson').click();
+ $('bWipe').onclick=async()=>{if(!confirm(t('wipeQ')))return;for(const s of['cars','records','photos'])await tx(s,'readwrite',st=>st.clear());await load();render()};
+}
+
+/* ================= Excel columns ================= */
+const COLS=[
+ ['car',['car','السيارة','سيارة','العربية']],['date',['date','التاريخ','تاريخ']],['km',['km','kilometers','kilometer','mileage','odometer','الكيلومتر','كيلومتر','العداد','كم']],
+ ['desc',['service description','description','service','بيان الصيانة','البيان','الصيانة','بيان']],['cost',['cost','price','amount','التكلفة','تكلفة','المبلغ','السعر']],
+ ['place',['place','location','workshop','المكان','مكان','الورشة','المركز']],['notes',['notes','note','remarks','ملاحظات','ملاحظة']],
+ ['nextDate',['next service date','next date','تاريخ الصيانة القادمة','التاريخ القادم']],['nextKm',['next service km','next km','كيلومتر الصيانة القادمة','الكيلومتر القادم']],
+ ['plate',['plate','plate number','رقم اللوحة','اللوحة']],['id',['id','record id','المعرف']],['updated',['updated','last updated','آخر تعديل']]];
+const HEAD_EN={car:'Car',plate:'Plate',date:'Date',km:'Km',desc:'Service description',cost:'Cost',place:'Place',notes:'Notes',nextDate:'Next service date',nextKm:'Next service km',id:'ID',updated:'Updated'};
+const HEAD_AR={car:'السيارة',plate:'رقم اللوحة',date:'التاريخ',km:'الكيلومتر',desc:'بيان الصيانة',cost:'التكلفة',place:'المكان',notes:'ملاحظات',nextDate:'تاريخ الصيانة القادمة',nextKm:'كيلومتر الصيانة القادمة',id:'ID',updated:'Updated'};
+const ORDER=['car','plate','date','km','desc','cost','place','notes','nextDate','nextKm','id','updated'];
+
+/* ================= XLSX writer (no library, works offline) ================= */
+const CRC=(()=>{const tb=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;tb[n]=c>>>0}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=tb[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}})();
+function zipStore(files){const enc=new TextEncoder();const parts=[],central=[];let off=0;
+ for(const[name,str]of files){const nb=enc.encode(name),data=enc.encode(str),crc=CRC(data);
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);lh.setUint32(14,crc,true);lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,nb.length,true);
+  parts.push(new Uint8Array(lh.buffer),nb,data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint32(16,crc,true);ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,nb.length,true);ch.setUint32(42,off,true);
+  central.push(new Uint8Array(ch.buffer),nb);off+=30+nb.length+data.length}
+ const csize=central.reduce((s,a)=>s+a.length,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,csize,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...central,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+const xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'');
+const colL=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+function sheetXml(rows,widths,rtl){let x=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"${rtl?' rightToLeft="1"':''}><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>`;
+ widths.forEach((w,i)=>x+=`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`);x+='</cols><sheetData>';
+ rows.forEach((r,ri)=>{x+=`<row r="${ri+1}">`;r.forEach((v,ci)=>{if(v===''||v==null)return;const ref=colL(ci)+(ri+1);const st=ri===0?' s="1"':'';
+  if(typeof v==='number')x+=`<c r="${ref}"${st}><v>${v}</v></c>`;else x+=`<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${xe(v)}</t></is></c>`});x+='</row>'});
+ return x+'</sheetData></worksheet>'}
+async function exportXlsx(){
+ const H=lang==='ar'?HEAD_AR:HEAD_EN;const rows=[ORDER.map(k=>H[k])];
+ const rs=[...recs].sort((a,b)=>carName(a.carId).localeCompare(carName(b.carId))||(a.date||'').localeCompare(b.date||''));
+ for(const r of rs){const c=cars.find(x=>x.id===r.carId)||{};rows.push(ORDER.map(k=>k==='car'?c.name||'':k==='plate'?c.plate||'':k==='updated'?(r.updated?new Date(r.updated).toISOString():''):r[k]??''))}
+ // cars without records still exported (so they appear on the other device)
+ for(const c of cars)if(!recs.some(r=>r.carId===c.id))rows.push(ORDER.map(k=>k==='car'?c.name:k==='plate'?c.plate||'':''));
+ const widths=[18,12,12,10,30,10,20,30,16,14,14,22];
+ const files=[
+  ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+  ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+  ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Maintenance" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+  ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+  ['xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F4C81"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+  ['xl/worksheets/sheet1.xml',sheetXml(rows,widths,lang==='ar')]];
+ const blob=zipStore(files);const d=new Date();const p=n=>String(n).padStart(2,'0');
+ download(blob,`Car_Maintenance_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.xlsx`);
+ localStorage.setItem('cm_lastExport',Date.now());render()}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+
+/* ================= XLSX reader (no library) ================= */
+async function unzip(buf){const dv=new DataView(buf),u8=new Uint8Array(buf);let e=-1;for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-66000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+ if(e<0)throw new Error('not a zip/xlsx');const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={};const dec=new TextDecoder();
+ for(let i=0;i<n;i++){const method=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+  const name=dec.decode(u8.subarray(p+46,p+46+nl));out[name]={method,csz,lo};p+=46+nl+xl+cl}
+ return async name=>{const f=out[name];if(!f)return null;const ln=dv.getUint16(f.lo+26,true),lx=dv.getUint16(f.lo+28,true);const data=u8.slice(f.lo+30+ln+lx,f.lo+30+ln+lx+f.csz);
+  if(f.method===0)return dec.decode(data);
+  const ds=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(ds).text()}}
+const tags=(el,n)=>Array.from(el.getElementsByTagNameNS('*',n));
+async function readXlsx(buf){const get=await unzip(buf);const P=s=>new DOMParser().parseFromString(s,'application/xml');
+ let sheetPath='xl/worksheets/sheet1.xml';
+ try{const wb=P(await get('xl/workbook.xml'));const s0=tags(wb,'sheet')[0];const rid=s0.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')||s0.getAttribute('r:id');
+  const rel=P(await get('xl/_rels/workbook.xml.rels'));const r=tags(rel,'Relationship').find(x=>x.getAttribute('Id')===rid);if(r){let tg=r.getAttribute('Target');sheetPath=tg.startsWith('/')?tg.slice(1):'xl/'+tg.replace(/^\.\//,'')}}catch(e){}
+ const ssx=await get('xl/sharedStrings.xml');const ss=ssx?tags(P(ssx),'si').map(si=>tags(si,'t').map(x=>x.textContent).join('')):[];
+ const sx=await get(sheetPath);if(!sx)throw new Error('sheet not found');const sh=P(sx);const rows=[];
+ for(const row of tags(sh,'row')){const arr=[];let ci=0;for(const c of tags(row,'c')){const ref=c.getAttribute('r');if(ref){const L=ref.replace(/\d+/g,'');ci=0;for(const ch of L)ci=ci*26+ch.charCodeAt(0)-64;ci--}
+  const ty=c.getAttribute('t');const v=tags(c,'v')[0];let val='';
+  if(ty==='s')val=v?ss[+v.textContent]??'':'';else if(ty==='inlineStr')val=tags(c,'t').map(x=>x.textContent).join('');else if(ty==='str'||ty==='e')val=v?v.textContent:'';else if(ty==='b')val=v?v.textContent==='1':'';else val=v?Number(v.textContent):'';
+  arr[ci]=val;ci++}rows.push(arr)}
+ return rows}
+function parseCSV(txt){const rows=[];let row=[],f='',qd=false;txt=txt.replace(/^﻿/,'');const sep=(txt.split('\n')[0].match(/;/g)||[]).length>(txt.split('\n')[0].match(/,/g)||[]).length?';':',';
+ for(let i=0;i<txt.length;i++){const c=txt[i];if(qd){if(c==='"'){if(txt[i+1]==='"'){f+='"';i++}else qd=false}else f+=c}else if(c==='"')qd=true;else if(c===sep){row.push(f);f=''}else if(c==='\n'){row.push(f.replace(/\r$/,''));rows.push(row);row=[];f=''}else f+=c}
+ if(f||row.length){row.push(f);rows.push(row)}return rows}
+function toISODate(v){if(v===''||v==null)return'';if(typeof v==='number'){const d=new Date(Math.round((v-25569)*864e5));return isNaN(d)?'':d.toISOString().slice(0,10)}
+ let s=String(v).trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));let m;
+ if(m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/))return`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+ if(m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/)){let y=m[3].length===2?'20'+m[3]:m[3];return`${y}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`} // day/month/year (Egypt)
+ const d=new Date(s);return isNaN(d)?'':d.toISOString().slice(0,10)}
+const norm=s=>String(s??'').trim().toLowerCase().replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/\s+/g,' ');
+async function importRows(rows){
+ rows=rows.filter(r=>r&&r.some(v=>v!==''&&v!=null));if(rows.length<2){toast(t('noRows'));return}
+ const head=rows[0].map(norm);const idx={};
+ for(const[k,al]of COLS){const i=head.findIndex(h=>al.some(a=>norm(a)===h));if(i>=0)idx[k]=i}
+ if(idx.desc===undefined&&idx.date===undefined){toast(t('noRows'));return}
+ let a=0,u=0,s=0;const get=(r,k)=>idx[k]===undefined?'':r[idx[k]];
+ for(const r of rows.slice(1)){
+  let cn=String(get(r,'car')||'').trim();if(!cn)cn=carF!=='all'?carName(carF):(cars[0]?.name||'Car');
+  let car=cars.find(c=>norm(c.name)===norm(cn));
+  if(!car){car={id:uid(),name:cn,plate:String(get(r,'plate')||'').trim(),updated:Date.now()};await put('cars',car);cars.push(car)}
+  else if(!car.plate&&get(r,'plate')){car.plate=String(get(r,'plate')).trim();await put('cars',car)}
+  const desc=String(get(r,'desc')??'').trim(),date=toISODate(get(r,'date'));if(!desc&&!date)continue;
+  const upd=get(r,'updated');const updated=upd?(typeof upd==='number'?Math.round((upd-25569)*864e5):Date.parse(upd))||Date.now():Date.now();
+  const v={id:String(get(r,'id')||'').trim()||uid(),carId:car.id,date,km:num(get(r,'km')),desc,cost:num(get(r,'cost')),place:String(get(r,'place')??'').trim(),
+   notes:String(get(r,'notes')??'').trim(),nextDate:toISODate(get(r,'nextDate')),nextKm:num(get(r,'nextKm')),updated};
+  let ex=recs.find(x=>x.id===v.id);
+  if(!ex&&!get(r,'id'))ex=recs.find(x=>x.carId===v.carId&&x.date===v.date&&norm(x.desc)===norm(v.desc)&&String(x.km)===String(v.km)); // same record typed without ID
+  if(ex){v.id=ex.id;v.hasPhoto=ex.hasPhoto;const same=['carId','date','km','desc','cost','place','notes','nextDate','nextKm'].every(k=>String(ex[k]??'')===String(v[k]??''));
+   if(same){s++;continue}if(upd&&(ex.updated||0)>updated){s++;continue}await put('records',v);u++}
+  else{await put('records',v);recs.push(v);a++}}
+ await load();toast(t('imported',{a,u,s}));render()}
+$('fileXlsx').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const rows=/\.csv$/i.test(f.name)?parseCSV(await f.text()):await readXlsx(await f.arrayBuffer());await importRows(rows)}catch(err){toast(t('importErr')+err.message)}};
+
+/* ================= JSON full backup ================= */
+async function exportJson(){const keys=await getAllKeys('photos');const photos={};for(const k of keys)photos[k]=await getOne('photos',k);
+ const blob=new Blob([JSON.stringify({app:'car-maintenance',v:1,exported:Date.now(),cars,records:recs,photos})],{type:'application/json'});
+ download(blob,`Car_Maintenance_Backup_${today()}.json`);localStorage.setItem('cm_lastExport',Date.now());render()}
+$('fileJson').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const d=JSON.parse(await f.text());if(d.app!=='car-maintenance')throw new Error('wrong file');let a=0,u=0,s=0;const idMap={};
+  for(const c of d.cars||[]){const same=cars.find(x=>x.id===c.id)||cars.find(x=>norm(x.name)===norm(c.name));if(same){idMap[c.id]=same.id;if((c.updated||0)>(same.updated||0))await put('cars',{...c,id:same.id})}else{await put('cars',c);idMap[c.id]=c.id}}
+  for(const r of d.records||[]){r.carId=idMap[r.carId]||r.carId;const ex=recs.find(x=>x.id===r.id);
+   if(!ex){await put('records',r);a++}else if((r.updated||0)>(ex.updated||0)){await put('records',r);u++}else{s++;continue}
+   if(r.hasPhoto&&d.photos&&d.photos[r.id])await put('photos',d.photos[r.id],r.id)}
+  await load();toast(t('imported',{a,u,s}));render()}catch(err){toast(t('importErr')+err.message)}};
+
+/* ================= events & boot ================= */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;q='';render();scrollTo(0,0)});
+$('carSel').onchange=e=>{carF=e.target.value;localStorage.setItem('cm_car',carF);render()};
+$('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('cm_lang',lang);render()};
+$('fab').onclick=()=>form();
+addEventListener('online',shell);addEventListener('offline',shell);addEventListener('resize',shell);
+(async()=>{await openDB();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});await load();render();
+ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})})();
+</script>
+</body>
+</html>
