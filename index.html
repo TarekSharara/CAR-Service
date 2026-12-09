@@ -161,7 +161,7 @@ ol.steps{padding-inline-start:20px;margin:6px 0;font-size:14px;line-height:1.7}
 <button class="fab" id="fab" aria-label="add">+</button>
 <nav><div class="in" id="nav"></div></nav>
 <div class="toast" id="toast"></div>
-<input type="file" id="fileXlsx" accept=".xlsx,.csv" hidden>
+<input type="file" id="fileXlsx" hidden>
 <input type="file" id="fileJson" accept=".json,application/json" hidden>
 <input type="file" id="filePh" accept="image/*" multiple hidden>
 <script>
@@ -169,7 +169,7 @@ ol.steps{padding-inline-start:20px;margin:6px 0;font-size:14px;line-height:1.7}
 /* ================= texts ================= */
 const T={
 ar:{title:'صيانة السيارة',nLog:'السجل',nRem:'التذكيرات',nCost:'التكاليف',nSet:'الإعدادات',all:'الكل',
-newSvc:'صيانة جديدة',reading:'⏳ جاري قراءة «{f}»…',noFile:'ماتمش اختيار ملف.',syncT:'☁️ المزامنة بين الموبايل والكمبيوتر (Google Drive)',syncHint:'أي تعديل على أي جهاز بيظهر على الجهاز التاني تلقائيًا لما يكون فيه إنترنت. البيانات بتتحفظ في Google Drive بتاعك.',
+newSvc:'صيانة جديدة',visitName:'اسم الزيارة (اختياري)',visitPh:'مثال: صيانة 10,000 كم — لو فاضي هيظهر أول بند',itemsN:'{n} بنود',notXlsx:'الملف ده مش بصيغة Excel ‎.xlsx. افتحه في Excel واعمل File ← Save As ← Excel Workbook (.xlsx) وجرب تاني.',reading:'⏳ جاري قراءة «{f}»…',noFile:'ماتمش اختيار ملف.',syncT:'☁️ المزامنة بين الموبايل والكمبيوتر (Google Drive)',syncHint:'أي تعديل على أي جهاز بيظهر على الجهاز التاني تلقائيًا لما يكون فيه إنترنت. البيانات بتتحفظ في Google Drive بتاعك.',
 syncUrl:'رابط السكريبت (Web app URL)',syncKey:'كلمة السر',syncConnect:'🔗 اتصال',syncNow:'🔄 مزامنة الآن',syncOff:'فصل المزامنة',syncOk:'متزامن',syncLast:'آخر مزامنة',syncBusy:'جاري المزامنة…',syncErrT:'تعذّرت المزامنة: ',syncPend:'{n} تعديل مستني إنترنت',syncGuide:'📖 طريقة الإعداد (مرة واحدة)',syncDone:'تمت المزامنة ✓',copyCode:'📋 انسخ الكود',copied:'اتنسخ ✓',wrongPw:'كلمة السر غلط',badUrl:'الرابط مش صحيح — لازم يبدأ بـ https://script.google.com/',
 g1:'على الكمبيوتر افتح <b>script.google.com</b> وادخل بحساب Google بتاعك، واضغط <b>New project</b> (مشروع جديد).',g2:'امسح أي كود موجود، واضغط <b>📋 انسخ الكود</b> هنا، والصقه مكانه.',g3:'في أول سطر غيّر <b>CHANGE-ME</b> لكلمة سر من اختيارك (نفس الكلمة هتكتبها في التطبيق). اضغط 💾 Save.',
 g4:'اضغط <b>Deploy ← New deployment</b>، واختار النوع <b>Web app</b>. خلّي <b>Execute as: Me</b> و <b>Who has access: Anyone</b>، واضغط <b>Deploy</b>.',g5:'هيطلب صلاحيات: <b>Authorize access</b> ← اختار حسابك ← لو ظهر «Google hasn’t verified this app» اضغط <b>Advanced</b> ← <b>Go to … (unsafe)</b> ← <b>Allow</b>. (ده السكريبت بتاعك أنت).',
@@ -205,7 +205,7 @@ wipe:'مسح كل البيانات من التطبيق',wipeQ:'هيتمسح كل
 km_u:'كم',cur:'ج.م',lang:'English',
 sugg:['تغيير زيت وفلتر','صيانة دورية','فلتر هواء','فلتر تكييف','فلتر بنزين','تيل فرامل أمامي','تيل فرامل خلفي','زيت فرامل','بطارية','إطارات','ترصيص وضبط زوايا','بوجيهات','مياه رادياتير','تكييف','غسيل']},
 en:{title:'Car Maintenance',nLog:'Log',nRem:'Reminders',nCost:'Costs',nSet:'Settings',all:'All',
-newSvc:'New service',reading:'⏳ Reading “{f}”…',noFile:'No file was chosen.',syncT:'☁️ Sync between phone and computer (Google Drive)',syncHint:'Any change on one device appears on the other automatically when online. Data is kept in your own Google Drive.',
+newSvc:'New service',visitName:'Visit name (optional)',visitPh:'e.g. 10,000 km service — if empty, the first item is shown',itemsN:'{n} items',notXlsx:'This file is not an Excel .xlsx file. Open it in Excel, use File → Save As → Excel Workbook (.xlsx), then try again.',reading:'⏳ Reading “{f}”…',noFile:'No file was chosen.',syncT:'☁️ Sync between phone and computer (Google Drive)',syncHint:'Any change on one device appears on the other automatically when online. Data is kept in your own Google Drive.',
 syncUrl:'Script link (Web app URL)',syncKey:'Password',syncConnect:'🔗 Connect',syncNow:'🔄 Sync now',syncOff:'Disconnect sync',syncOk:'Synced',syncLast:'Last sync',syncBusy:'Syncing…',syncErrT:'Sync failed: ',syncPend:'{n} changes waiting for internet',syncGuide:'📖 How to set up (one time)',syncDone:'Synced ✓',copyCode:'📋 Copy the code',copied:'Copied ✓',wrongPw:'Wrong password',badUrl:'Invalid link — it must start with https://script.google.com/',
 g1:'On the computer open <b>script.google.com</b>, sign in with your Google account and click <b>New project</b>.',g2:'Delete any code there, tap <b>📋 Copy the code</b> here and paste it.',g3:'In the first line change <b>CHANGE-ME</b> to a password of your choice (you type the same in the app). Click 💾 Save.',
 g4:'Click <b>Deploy → New deployment</b>, type <b>Web app</b>. Keep <b>Execute as: Me</b> and set <b>Who has access: Anyone</b>, then <b>Deploy</b>.',g5:'It asks for permission: <b>Authorize access</b> → pick your account → if “Google hasn’t verified this app” shows, click <b>Advanced</b> → <b>Go to … (unsafe)</b> → <b>Allow</b>. (It is your own script.)',
@@ -412,11 +412,11 @@ function drawList(){
  if(!rs.length)h+=`<div class="empty"><span class="big">${filt?'🔍':'🧾'}</span>${(filt?t('noMatch'):t('noRecs')).replace(/\n/g,'<br>')}</div>`;
  else if(tblMode){const sc=carF==='all'&&cars.length>1;
   h+=`<div class="tw"><table><tr><th>${t('date')}</th><th>${t('km')}</th><th>${t('desc')}</th><th>${t('cost')}</th><th>${t('place')}</th><th>${t('notes')}</th><th>${t('next')}</th>${sc?`<th>${t('car')}</th>`:''}<th></th></tr>
-  ${rs.map(r=>`<tr class="cl" data-id="${r.id}"><td class="nw ltr">${fmtD(r.date)}</td><td class="n">${fmtN(r.km)}</td><td><b>${esc(r.desc)}</b>${(r.items||[]).length>1?`<div class="muted">${r.items.slice(1,4).map(i=>esc(i.desc)).join('، ')}${r.items.length>4?' '+t('moreItems',{n:r.items.length-4}):''}</div>`:''}</td><td class="n">${fmtN(r.cost)}</td><td>${esc(r.place)}</td><td class="muted">${esc(r.notes)}</td><td class="nw muted">${r.nextDate?`<span class="ltr">${fmtD(r.nextDate)}</span>`:''}${r.nextDate&&r.nextKm!==''?'<br>':''}${r.nextKm!==''?fmtN(r.nextKm)+' '+t('km_u'):''}</td>${sc?`<td class="nw">${esc(carName(r.carId))}</td>`:''}<td class="nw">${r.photoIds.length?'🧾'+(r.photoIds.length>1?'×'+r.photoIds.length:''):''} <button class="mini" data-ed="${r.id}">✏️</button> <button class="mini red" data-dl="${r.id}">🗑</button></td></tr>`).join('')}
+  ${rs.map(r=>`<tr class="cl" data-id="${r.id}"><td class="nw ltr">${fmtD(r.date)}</td><td class="n">${fmtN(r.km)}</td><td><b>${esc(r.desc)}</b>${(()=>{const st=r.title?0:1,its=r.items||[];return its.length>st?`<div class="muted">${its.slice(st,st+3).map(i=>esc(i.desc)).join('، ')}${its.length>st+3?' '+t('moreItems',{n:its.length-st-3}):''}</div>`:''})()}</td><td class="n">${fmtN(r.cost)}</td><td>${esc(r.place)}</td><td class="muted">${esc(r.notes)}</td><td class="nw muted">${r.nextDate?`<span class="ltr">${fmtD(r.nextDate)}</span>`:''}${r.nextDate&&r.nextKm!==''?'<br>':''}${r.nextKm!==''?fmtN(r.nextKm)+' '+t('km_u'):''}</td>${sc?`<td class="nw">${esc(carName(r.carId))}</td>`:''}<td class="nw">${r.photoIds.length?'🧾'+(r.photoIds.length>1?'×'+r.photoIds.length:''):''} <button class="mini" data-ed="${r.id}">✏️</button> <button class="mini red" data-dl="${r.id}">🗑</button></td></tr>`).join('')}
   <tr><td colspan="3"><b>${t('total')}</b></td><td class="n"><b>${fmtN(sum)}</b></td><td colspan="${sc?5:4}"></td></tr></table></div>`}
  else{let y=null;const ys={};rs.forEach(r=>{const k=(r.date||'').slice(0,4);ys[k]=(ys[k]||0)+(+r.cost||0)});
   for(const r of rs){const ry=(r.date||'').slice(0,4);if(ry!==y){y=ry;h+=`<div class="yh"><span>${y||'—'}</span><span class="ltr">${fmtN(ys[y])} ${t('cur')}</span></div>`}
-   h+=`<div class="rec" data-id="${r.id}"><div class="av">${ico(r.desc)}</div><div class="b"><div class="t">${esc(r.desc)}${(r.items||[]).length>1?` <span class="muted" style="font-weight:normal">${t('moreItems',{n:r.items.length-1})}</span>`:''}</div>
+   h+=`<div class="rec" data-id="${r.id}"><div class="av">${ico(r.desc)}</div><div class="b"><div class="t">${esc(r.desc)}${r.title&&(r.items||[]).length?` <span class="muted" style="font-weight:normal">· ${t('itemsN',{n:r.items.length})}</span>`:(r.items||[]).length>1?` <span class="muted" style="font-weight:normal">${t('moreItems',{n:r.items.length-1})}</span>`:''}</div>
    <div class="s"><span class="ltr">${fmtD(r.date)}</span>${r.km!==''?` · <span class="ltr">${fmtN(r.km)}</span> ${t('km_u')}`:''}${r.place?' · '+esc(r.place):''}${r.photoIds.length?' · 🧾'+(r.photoIds.length>1?'×'+r.photoIds.length:''):''}</div>
    ${carF==='all'&&cars.length>1?`<div style="margin-top:3px"><span class="tag">${esc(carName(r.carId))}</span></div>`:''}</div>
    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><div class="c ltr">${r.cost!==''?fmtN(r.cost):''}${r.cost!==''?`<small>${t('cur')}</small>`:''}</div>
@@ -452,7 +452,7 @@ async function openDetail(r){
   ${cars.length>1?row('car',esc(carName(r.carId))):''}${row('date',`<span class="ltr">${fmtD(r.date)}</span>`)}${row('km',r.km!==''?`<span class="ltr">${fmtN(r.km)}</span> ${t('km_u')}`:'')}
   ${row('cost',r.cost!==''?`<b class="ltr">${fmtN(r.cost)}</b> ${t('cur')}`:'')}${row('place',esc(r.place))}${row('notes',esc(r.notes).replace(/\n/g,'<br>'))}
   ${row('next',[r.nextDate?`<span class="ltr">${fmtD(r.nextDate)}</span>`:'',r.nextKm!==''?`<span class="ltr">${fmtN(r.nextKm)}</span> ${t('km_u')}`:''].filter(Boolean).join(' · '))}${row('nextNotes',esc(r.nextNotes||'').replace(/\n/g,'<br>'))}</dl>
-  ${(r.items||[]).length>1||(r.items||[]).some(i=>i.price!==''||i.pn||i.rem)?`<h3>🧩 ${t('items')}</h3><div class="tw" style="box-shadow:none;border:1px solid var(--bd)"><table><tr><th>${t('itemDesc')}</th><th>${t('qty')}</th><th>${t('price')}</th><th>${t('value')}</th></tr>
+  ${(r.items||[]).length>1||r.title&&(r.items||[]).length||(r.items||[]).some(i=>i.price!==''||i.pn||i.rem)?`<h3>🧩 ${t('items')}</h3><div class="tw" style="box-shadow:none;border:1px solid var(--bd)"><table><tr><th>${t('itemDesc')}</th><th>${t('qty')}</th><th>${t('price')}</th><th>${t('value')}</th></tr>
    ${r.items.map(i=>`<tr><td>${esc(i.desc)}${i.pn?`<div class="muted ltr" style="text-align:start">${esc(i.pn)}</div>`:''}${i.rem?`<div class="muted">📝 ${esc(i.rem)}</div>`:''}</td><td class="n">${fmtN(i.qty)}</td><td class="n">${fmtN(i.price)}</td><td class="n">${fmtN(itemVal(i))}</td></tr>`).join('')}
    <tr><td colspan="3"><b>${t('total')}</b></td><td class="n"><b>${fmtN(r.items.reduce((s,i)=>s+(+itemVal(i)||0),0))}</b></td></tr></table></div>`:''}
   ${ph.length?`<h3>${t('photos')}</h3><div class="thumbs">${ph.map((p,i)=>`<div class="th"><img src="${p}" data-i="${i}"></div>`).join('')}</div>`:''}`,
@@ -481,6 +481,7 @@ async function openForm(r){
    <div><label>${t('km')}</label><input type="number" inputmode="numeric" id="fK" value="${esc(r.km)}"><div class="hint" id="kmH"></div></div></div>
   <div class="f"><label>${t('place')}</label><input id="fP" value="${esc(r.place)}" placeholder="${t('pickPlace')}">
    ${places.length?`<div class="qk" id="plB">${places.map(x=>`<button data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}</div>
+  <div class="f"><label>🏷 ${t('visitName')}</label><input id="fT" list="dlT" value="${esc(r.title||'')}" placeholder="${t('visitPh')}"><datalist id="dlT">${[...new Set(recs.map(x=>x.title).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div>
   <h3>🧩 ${t('items')} *</h3><div id="its"></div>
   <div class="qk" id="svcB" style="margin:4px 0 10px">${svcs.map(x=>`<button data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
   <button class="btn sec sm" id="addIt">${t('addItem')}</button>
@@ -520,7 +521,7 @@ async function openForm(r){
  s.$('[data-a=c]').onclick=s.close;
  s.$('[data-a=s]').onclick=async()=>{readIts();const its=items.filter(i=>i.desc||i.price!==''||i.pn);
   const v={...r,id:r.id||uid(),carId,date:s.$('#fD').value,km:num(s.$('#fK').value),place:s.$('#fP').value.trim(),cost:num(s.$('#fC').value),
-   notes:s.$('#fN').value.trim(),nextDate:s.$('#fND').value,nextKm:num(s.$('#fNK').value),nextNotes:s.$('#fNN').value.trim(),items:its,desc:(its.find(i=>i.desc)||{}).desc||'',updated:Date.now()};
+   notes:s.$('#fN').value.trim(),nextDate:s.$('#fND').value,nextKm:num(s.$('#fNK').value),nextNotes:s.$('#fNN').value.trim(),items:its,title:s.$('#fT').value.trim(),desc:s.$('#fT').value.trim()||(its.find(i=>i.desc)||{}).desc||'',updated:Date.now()};
   if(!v.date||!v.desc){toast(t('needFields'));return}
   const ids=[];let n=0;const used=new Set(photos.filter(p=>p.k).map(p=>p.k));
   for(const p of photos){if(p.k){ids.push(p.k);continue}let k;do{k=`${v.id}_${++n}.jpg`}while(used.has(k));used.add(k);await put('photos',p.v,k);await writePhotoFile(k,p.v);ids.push(k)}
@@ -651,16 +652,16 @@ function vCost(){
  document.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{statY=b.dataset.y;vCost()})}
 
 /* ================= Excel files: write ================= */
-const FCOLS=['date','km','desc','qty','price','value','pn','place','cost','rem','notes','nextDate','nextKm','nextNotes','photos','id','updated'];
-const FHEAD={date:'Date',km:'KM',desc:'Description',qty:'Qty',price:'Price',value:'Value',pn:'P.N.',place:'Place',cost:'Cost',rem:'Remarks',notes:'Notes',nextDate:'Next service date',nextKm:'Next service km',nextNotes:'Next service notes',photos:'Photos',id:'ID',updated:'Updated'};
-const FW=[12,9,38,6,10,10,22,16,10,30,24,14,12,30,24,14,22];
+const FCOLS=['date','km','title','desc','qty','price','value','pn','place','cost','rem','notes','nextDate','nextKm','nextNotes','photos','id','updated'];
+const FHEAD={date:'Date',km:'KM',title:'Visit name',desc:'Description',qty:'Qty',price:'Price',value:'Value',pn:'P.N.',place:'Place',cost:'Cost',rem:'Remarks',notes:'Notes',nextDate:'Next service date',nextKm:'Next service km',nextNotes:'Next service notes',photos:'Photos',id:'ID',updated:'Updated'};
+const FW=[12,9,24,38,6,10,10,22,16,10,30,24,14,12,30,24,14,22];
 const serial=iso=>{const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?Date.UTC(+m[1],+m[2]-1,+m[3])/864e5+25569:''};
 function carRows(id){const rows=[FCOLS.map(k=>FHEAD[k])];
  for(const r of recsOf(id).sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(+a.km||0)-(+b.km||0))){
   const its=r.items&&r.items.length?r.items:[{desc:r.desc,qty:'',price:'',pn:'',rem:''}];
   its.forEach((i,n)=>{const first=n===0;
    rows.push(FCOLS.map(k=>{switch(k){case'date':return first?{d:serial(r.date)}:'';case'nextDate':return first?{d:serial(r.nextDate)}:'';
-    case'desc':return i.desc||'';case'qty':return i.qty;case'price':return i.price;case'value':return itemVal(i);case'pn':return i.pn||'';case'rem':return i.rem||'';
+    case'title':return first?(r.title||''):'';case'desc':return i.desc||'';case'qty':return i.qty;case'price':return i.price;case'value':return itemVal(i);case'pn':return i.pn||'';case'rem':return i.rem||'';
     case'photos':return first?(r.photoIds||[]).join(', '):'';case'updated':return first&&r.updated?new Date(r.updated).toISOString():'';
     default:return first?(r[k]??''):''}}))})}
  return rows}
@@ -717,10 +718,12 @@ async function readXlsxAll(buf){const get=await unzip(buf);const P=s=>new DOMPar
    arr[ci]=val;ci++}rows.push(arr)}
   out.push({name:s.name,rows:rows.filter(r=>r&&r.some(v=>v!==''&&v!=null))})}
  return out}
-async function readAnyFile(f){if(/\.csv$/i.test(f.name))return[{name:f.name.replace(/\.csv$/i,''),rows:parseCSV(await f.text()).filter(r=>r.some(v=>v!==''))}];
- if(/\.xls$/i.test(f.name))throw new Error('.xls → Save As .xlsx');return readXlsxAll(await f.arrayBuffer())}
+async function readAnyFile(f){const buf=await f.arrayBuffer();const u=new Uint8Array(buf.slice(0,4));
+ if(u[0]===0x50&&u[1]===0x4B)return readXlsxAll(buf); // real .xlsx/.xlsm (zip)
+ if(/\.(csv|txt)$/i.test(f.name))return[{name:f.name.replace(/\.\w+$/i,''),rows:parseCSV(new TextDecoder().decode(buf)).filter(r=>r.some(v=>v!==''))}];
+ throw new Error(t('notXlsx'))}
 const XC=[['date',['date','التاريخ','تاريخ']],['km',['km','kilometers','kilometer','mileage','odometer','الكيلومتر','كيلومتر','العداد','كم']],
- ['desc',['description','service description','service','بيان الصيانة','البيان','الصيانة','بيان','الوصف','البند']],['qty',['qty','quantity','الكمية','العدد']],
+ ['title',['visit name','visit','title','اسم الزيارة','الزيارة']],['desc',['description','service description','service','بيان الصيانة','البيان','الصيانة','بيان','الوصف','البند']],['qty',['qty','quantity','الكمية','العدد']],
  ['price',['price','unit price','السعر','سعر الوحدة']],['value',['value','amount','القيمة']],['pn',['p.n.','p.n','pn','part number','part no','part no.','رقم القطعة']],
  ['place',['place','location','workshop','المكان','مكان','الورشة','المركز']],['cost',['cost','total','total cost','التكلفة','الإجمالي','الإجمالي المدفوع','المبلغ']],
  ['rem',['remarks','remark','ملاحظة','ملاحظة البند']],['notes',['notes','note','ملاحظات']],
@@ -738,17 +741,18 @@ function rowsToRecs(rows){if(rows.length<2)return null;const head=rows[0].map(no
   if(date||!cur||place||cost!==''){
    let title=desc;if(!title&&typeof kmRaw==='string'&&km===''&&S(kmRaw))title=/purch/i.test(kmRaw)?t('purchased'):S(kmRaw);
    const upd=g(r,'updated');const updated=upd?(typeof upd==='number'?Math.round((upd-25569)*864e5):Date.parse(upd))||Date.now():Date.now();
-   cur={id:S(g(r,'id')),date:date||(cur?cur.date:''),km:km!==''?km:(!date&&cur?cur.km:''),place,cost,notes:S(g(r,'notes')),nextDate:toISODate(g(r,'nextDate')),nextKm:num(g(r,'nextKm')),nextNotes:S(g(r,'nextNotes')),
-    photoIds:S(g(r,'photos')).split(/[,،;\n]/).map(x=>x.trim()).filter(Boolean),updated,items:item?[item]:[],desc:title};
+   const vt=S(g(r,'title'));
+   cur={title:vt,id:S(g(r,'id')),date:date||(cur?cur.date:''),km:km!==''?km:(!date&&cur?cur.km:''),place,cost,notes:S(g(r,'notes')),nextDate:toISODate(g(r,'nextDate')),nextKm:num(g(r,'nextKm')),nextNotes:S(g(r,'nextNotes')),
+    photoIds:S(g(r,'photos')).split(/[,،;\n]/).map(x=>x.trim()).filter(Boolean),updated,items:item?[item]:[],desc:vt||title};
    if(!item&&rem)cur.notes=[cur.notes,rem].filter(Boolean).join(' — ');
    list.push(cur)}
   else if(item){cur.items.push(item);if(!cur.desc)cur.desc=item.desc}
   else if(rem)cur.notes=[cur.notes,rem].filter(Boolean).join(' — ')}
- for(const v of list){if(!v.desc)v.desc=v.place||'—';if(!v.items.length)v.items=[{desc:v.desc,qty:'',price:'',pn:'',rem:''}];if(v.cost===''){const sm=v.items.reduce((a,i)=>a+(+itemVal(i)||0),0);if(sm)v.cost=Math.round(sm*100)/100}}
+ for(const v of list){if(!v.desc)v.desc=v.place||'—';if(!v.items.length&&!v.title)v.items=[{desc:v.desc,qty:'',price:'',pn:'',rem:''}];if(v.cost===''){const sm=v.items.reduce((a,i)=>a+(+itemVal(i)||0),0);if(sm)v.cost=Math.round(sm*100)/100}}
  return{list,hasId:idx.id!==undefined,hasCar:idx.car!==undefined}}
 
 /* ================= import into a car (asks how) ================= */
-function pickFile(accept){return new Promise(res=>{const fi=$('fileXlsx');fi.accept=accept||'.xlsx,.csv,.xls';fi.onchange=e=>{const f=e.target.files[0];e.target.value='';res(f||null)};fi.click()})}
+function pickFile(accept){return new Promise(res=>{const fi=$('fileXlsx');fi.accept=accept||'';fi.onchange=e=>{const f=e.target.files[0];e.target.value='';res(f||null)};fi.click()})}
 async function parseForImport(f){toast(t('reading',{f:f.name}),8000);let sheets;try{sheets=await readAnyFile(f)}catch(err){toast(t('importErr')+err.message,5000);return null}
  const extras=parseExtras(sheets);sheets=sheets.filter(s=>!SPECIAL.test(s.name)).map(s=>({...s,p:rowsToRecs(s.rows)})).filter(s=>s.p&&s.p.list.length);
  if(!sheets.length){toast(t('noRows'),5000);return null}
@@ -767,9 +771,10 @@ async function saveImported(carId,list,mode){let a=0,u=0,s=0;
  const used=new Set(recs.map(r=>r.id));
  for(const x of list){const v={...x,carId,id:x.id||'',deleted:false,updated:Date.now()};
   let ex=v.id?recs.find(r=>r.id===v.id):null;
-  if(!ex&&mode!=='rep')ex=recsOf(carId).find(r=>r.date===v.date&&norm(r.desc)===norm(v.desc)&&String(r.km)===String(v.km));
+  if(!ex&&mode!=='rep'){const f0=x=>norm(((x.items||[])[0]||{}).desc||'');const cand=recsOf(carId).filter(r=>r.date===v.date&&String(r.km)===String(v.km)&&!list.some(o=>o!==x&&o.date===v.date&&String(o.km)===String(v.km)&&(norm(o.desc)===norm(r.desc))));ex=cand.find(r=>norm(r.desc)===norm(v.desc)||(f0(r)&&f0(r)===f0(v)))||(cand.length===1&&list.filter(o=>o.date===v.date&&String(o.km)===String(v.km)).length===1?cand[0]:null)}
   if(ex&&ex.carId!==carId&&mode==='rep')ex=null;
-  if(ex){const same=['carId','date','km','desc','cost','place','notes','nextDate','nextKm','nextNotes'].every(k=>String(ex[k]??'')===String(v[k]??''))&&JSON.stringify(ex.items||[])===JSON.stringify(v.items||[]);
+  if(ex&&!v.title&&ex.title){v.title=ex.title;v.desc=ex.title}
+  if(ex){const same=['carId','date','km','title','desc','cost','place','notes','nextDate','nextKm','nextNotes'].every(k=>String(ex[k]??'')===String(v[k]??''))&&JSON.stringify(ex.items||[])===JSON.stringify(v.items||[]);
    if(same){s++;continue}v.id=ex.id;if(!v.photoIds.length)v.photoIds=ex.photoIds;await put('records',v);u++}
   else{if(!v.id||used.has(v.id))v.id=uid();used.add(v.id);await put('records',v);a++}}
  lastImp={a,u,s};await load();markDirty(carId)}
@@ -825,16 +830,19 @@ async function loadFolder(quiet){let n=0;const seen=new Set();
   try{const file=await h.getFile();const sheets=await readXlsxAll(await file.arrayBuffer());const p=sheets.filter(s=>!SPECIAL.test(s.name)).map(s=>rowsToRecs(s.rows)).find(Boolean);if(!p)continue;const ex=parseExtras(sheets);
    const cname=name.replace(/\.xlsx$/i,'');let cid=Object.keys(fileMeta).find(id=>fileMeta[id].name===name&&cars.some(c=>c.id===id));
    let car=cid?cars.find(c=>c.id===cid):cars.find(c=>norm(fileSafe(c.name))===norm(cname));
-   if(!car){car={id:uid(),name:cname,plate:'',updated:Date.now()};cars.push(car)}
-   if(!pend.has(car.id)){applyExtras(car,ex);await put('cars',car)}
+   let isNew=false;if(!car){car={id:uid(),name:cname,plate:'',updated:Date.now()};cars.push(car);isNew=true}
+   const prev=fileMeta[car.id],fmod=file.lastModified,ext=!prev||fmod>prev.lm+1; // ext = file was changed outside the app
+   if(isNew){applyExtras(car,ex);car.updated=Date.now();await put('cars',car)}else{const before=JSON.stringify(car);const tmp=applyExtras(JSON.parse(before),ex);if(JSON.stringify(tmp)!==before){if(ext&&(car.updated||0)<fmod){Object.assign(car,tmp,{updated:Date.now()});await put('cars',car)}else dirty.add(car.id)}}
    seen.add(car.id);n++;
-   if(pend.has(car.id)){dirty.add(car.id);continue} // app has newer changes -> write them to the file
    if(!p.hasId){try{const od=await dir.getDirectoryHandle('_original',{create:true});const bh=await od.getFileHandle(name,{create:true});const w=await bh.createWritable();await w.write(file);await w.close()}catch(e){}}
    const allR=await getAll('records');const tombs=new Set(allR.filter(r=>r.deleted).map(r=>r.id));const old=new Map(allR.filter(r=>!r.deleted&&r.carId===car.id).map(r=>[r.id,r]));
-   const used=new Set();let missing=!p.hasId;const K=r=>JSON.stringify([r.date,r.km,r.desc,r.cost,r.place,r.notes,r.nextDate,r.nextKm,r.nextNotes||'',r.items,r.photoIds]);
+   const used=new Set();let missing=!p.hasId;const K=r=>JSON.stringify([r.date,r.km,r.title||'',r.desc,r.cost,r.place,r.notes,r.nextDate,r.nextKm,r.nextNotes||'',r.items,r.photoIds]);
    for(const x of p.list){let id=x.id;if(!id||used.has(id)){id=uid();missing=true}used.add(id);if(tombs.has(id))continue;
-    const o=old.get(id);let rec={...x,id,carId:car.id};if(!o||K(o)!==K(rec))rec.updated=Date.now();else rec.updated=o.updated;old.delete(id);await put('records',rec)}
-   if(p.hasId)for(const o of old.values())await tomb('records',o);
+    const o=old.get(id);let rec={...x,id,carId:car.id};old.delete(id);
+    if(!o){rec.updated=Date.now();await put('records',rec)}
+    else if(K(o)!==K(rec)){if(ext&&(o.updated||0)<fmod){rec.updated=Date.now();await put('records',rec)}else dirty.add(car.id)}}
+   for(const o of old.values()){if(ext&&p.hasId&&(o.updated||0)<fmod)await tomb('records',o);else dirty.add(car.id)}
+   pend.delete(car.id);
    fileMeta[car.id]={name,lm:file.lastModified};if(missing)dirty.add(car.id);
    recs=await getAll('records')}catch(e){}}
  for(const c of cars)if(!seen.has(c.id))dirty.add(c.id);
