@@ -1,5 +1,5 @@
 // Offline cache for the Car Maintenance app. Change VERSION after editing any file.
-const VERSION = 'car-maint-v22';
+const VERSION = 'car-maint-v23';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

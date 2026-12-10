@@ -169,7 +169,8 @@ ol.steps{padding-inline-start:20px;margin:6px 0;font-size:14px;line-height:1.7}
 /* ================= texts ================= */
 const T={
 ar:{title:'صيانة السيارة',nLog:'السجل',nRem:'التذكيرات',nCost:'التكاليف',nSet:'الإعدادات',all:'الكل',
-newSvc:'صيانة جديدة',visitName:'اسم الزيارة (اختياري)',visitPh:'مثال: صيانة 10,000 كم — لو فاضي هيظهر أول بند',itemsN:'{n} بنود',notXlsx:'الملف ده مش بصيغة Excel ‎.xlsx. افتحه في Excel واعمل File ← Save As ← Excel Workbook (.xlsx) وجرب تاني.',reading:'⏳ جاري قراءة «{f}»…',noFile:'ماتمش اختيار ملف.',syncT:'☁️ المزامنة بين الموبايل والكمبيوتر (Google Drive)',syncHint:'أي تعديل على أي جهاز بيظهر على الجهاز التاني تلقائيًا لما يكون فيه إنترنت. البيانات بتتحفظ في Google Drive بتاعك.',
+newSvc:'صيانة جديدة',tVd:'🚗 بيانات',vdT:'بيانات السيارة',vdEdit:'✏️ تعديل البيانات',vdAdd:'➕ حقل',vdField:'الحقل',vdValue:'القيمة',vdNote:'ملاحظة',vdNone:'مفيش بيانات مسجلة. اضغط «تعديل البيانات» واكتب: كود الموتور، تاريخ الشراء، الكيلومتر، انتهاء الرخصة، الشاسيه، اللون، مقاسات الإطارات…',
+vdDays:'أيام الملكية',vdOdo:'العداد الحالي',vdAvgD:'متوسط كم / يوم',vdAvgM:'متوسط كم / شهر',licRem:'تجديد الرخصة',licEnds:'الرخصة بتنتهي',vdQuick:'حقول جاهزة:',visitName:'اسم الزيارة (اختياري)',visitPh:'مثال: صيانة 10,000 كم — لو فاضي هيظهر أول بند',itemsN:'{n} بنود',notXlsx:'الملف ده مش بصيغة Excel ‎.xlsx. افتحه في Excel واعمل File ← Save As ← Excel Workbook (.xlsx) وجرب تاني.',reading:'⏳ جاري قراءة «{f}»…',noFile:'ماتمش اختيار ملف.',syncT:'☁️ المزامنة بين الموبايل والكمبيوتر (Google Drive)',syncHint:'أي تعديل على أي جهاز بيظهر على الجهاز التاني تلقائيًا لما يكون فيه إنترنت. البيانات بتتحفظ في Google Drive بتاعك.',
 syncUrl:'رابط السكريبت (Web app URL)',syncKey:'كلمة السر',syncConnect:'🔗 اتصال',syncNow:'🔄 مزامنة الآن',syncOff:'فصل المزامنة',syncOk:'متزامن',syncLast:'آخر مزامنة',syncBusy:'جاري المزامنة…',syncErrT:'تعذّرت المزامنة: ',syncPend:'{n} تعديل مستني إنترنت',syncGuide:'📖 طريقة الإعداد (مرة واحدة)',syncDone:'تمت المزامنة ✓',copyCode:'📋 انسخ الكود',copied:'اتنسخ ✓',wrongPw:'كلمة السر غلط',badUrl:'الرابط مش صحيح — لازم يبدأ بـ https://script.google.com/',
 g1:'على الكمبيوتر افتح <b>script.google.com</b> وادخل بحساب Google بتاعك، واضغط <b>New project</b> (مشروع جديد).',g2:'امسح أي كود موجود، واضغط <b>📋 انسخ الكود</b> هنا، والصقه مكانه.',g3:'في أول سطر غيّر <b>CHANGE-ME</b> لكلمة سر من اختيارك (نفس الكلمة هتكتبها في التطبيق). اضغط 💾 Save.',
 g4:'اضغط <b>Deploy ← New deployment</b>، واختار النوع <b>Web app</b>. خلّي <b>Execute as: Me</b> و <b>Who has access: Anyone</b>، واضغط <b>Deploy</b>.',g5:'هيطلب صلاحيات: <b>Authorize access</b> ← اختار حسابك ← لو ظهر «Google hasn’t verified this app» اضغط <b>Advanced</b> ← <b>Go to … (unsafe)</b> ← <b>Allow</b>. (ده السكريبت بتاعك أنت).',
@@ -205,7 +206,8 @@ wipe:'مسح كل البيانات من التطبيق',wipeQ:'هيتمسح كل
 km_u:'كم',cur:'ج.م',lang:'English',
 sugg:['تغيير زيت وفلتر','صيانة دورية','فلتر هواء','فلتر تكييف','فلتر بنزين','تيل فرامل أمامي','تيل فرامل خلفي','زيت فرامل','بطارية','إطارات','ترصيص وضبط زوايا','بوجيهات','مياه رادياتير','تكييف','غسيل']},
 en:{title:'Car Maintenance',nLog:'Log',nRem:'Reminders',nCost:'Costs',nSet:'Settings',all:'All',
-newSvc:'New service',visitName:'Visit name (optional)',visitPh:'e.g. 10,000 km service — if empty, the first item is shown',itemsN:'{n} items',notXlsx:'This file is not an Excel .xlsx file. Open it in Excel, use File → Save As → Excel Workbook (.xlsx), then try again.',reading:'⏳ Reading “{f}”…',noFile:'No file was chosen.',syncT:'☁️ Sync between phone and computer (Google Drive)',syncHint:'Any change on one device appears on the other automatically when online. Data is kept in your own Google Drive.',
+newSvc:'New service',tVd:'🚗 Data',vdT:'Vehicle data',vdEdit:'✏️ Edit data',vdAdd:'➕ Field',vdField:'Field',vdValue:'Value',vdNote:'Note',vdNone:'No vehicle data yet. Tap “Edit data” and add: engine code, purchase date, odometer, licence expiration, VIN, color, tyre sizes…',
+vdDays:'Days owned',vdOdo:'Current odometer',vdAvgD:'Average km / day',vdAvgM:'Average km / month',licRem:'Licence renewal',licEnds:'Licence expires',vdQuick:'Quick fields:',visitName:'Visit name (optional)',visitPh:'e.g. 10,000 km service — if empty, the first item is shown',itemsN:'{n} items',notXlsx:'This file is not an Excel .xlsx file. Open it in Excel, use File → Save As → Excel Workbook (.xlsx), then try again.',reading:'⏳ Reading “{f}”…',noFile:'No file was chosen.',syncT:'☁️ Sync between phone and computer (Google Drive)',syncHint:'Any change on one device appears on the other automatically when online. Data is kept in your own Google Drive.',
 syncUrl:'Script link (Web app URL)',syncKey:'Password',syncConnect:'🔗 Connect',syncNow:'🔄 Sync now',syncOff:'Disconnect sync',syncOk:'Synced',syncLast:'Last sync',syncBusy:'Syncing…',syncErrT:'Sync failed: ',syncPend:'{n} changes waiting for internet',syncGuide:'📖 How to set up (one time)',syncDone:'Synced ✓',copyCode:'📋 Copy the code',copied:'Copied ✓',wrongPw:'Wrong password',badUrl:'Invalid link — it must start with https://script.google.com/',
 g1:'On the computer open <b>script.google.com</b>, sign in with your Google account and click <b>New project</b>.',g2:'Delete any code there, tap <b>📋 Copy the code</b> here and paste it.',g3:'In the first line change <b>CHANGE-ME</b> to a password of your choice (you type the same in the app). Click 💾 Save.',
 g4:'Click <b>Deploy → New deployment</b>, type <b>Web app</b>. Keep <b>Execute as: Me</b> and set <b>Who has access: Anyone</b>, then <b>Deploy</b>.',g5:'It asks for permission: <b>Authorize access</b> → pick your account → if “Google hasn’t verified this app” shows, click <b>Advanced</b> → <b>Go to … (unsafe)</b> → <b>Allow</b>. (It is your own script.)',
@@ -344,7 +346,7 @@ function shell(){
  $('carChips').innerHTML=cars.length?`<select id="carSel" aria-label="${t('car')}">${cars.map(c=>`<option value="${c.id}" ${carF===c.id?'selected':''}>🚗 ${esc(c.name)}${c.brand&&!norm(c.name).includes(norm(c.brand))?' · '+esc(c.brand):''}</option>`).join('')}<option value="__new">${t('newCarOpt')}</option></select>`:'';
  $('carChips').style.display=cars.length?'':'none';
  if($('carSel'))$('carSel').onchange=async e=>{if(e.target.value==='__new'){e.target.value=carF;await addCar();return}carF=e.target.value;localStorage.setItem('cm_car',carF);F={...F,svc:'',place:''};saveF();render();scrollTo(0,0)};
- const nRem=cars.length?reminders().filter(r=>r.st!=='ok').length+insReminders().filter(r=>r.st!=='ok').length:0;
+ const nRem=cars.length?reminders().filter(r=>r.st!=='ok').length+insReminders().filter(r=>r.st!=='ok').length+licReminders().filter(r=>r.st!=='ok').length:0;
  $('nav').innerHTML=NAV.map(([v,ic,k])=>`<button data-v="${v}" class="${view===v?'on':''}"><span class="ic">${ic}</span>${t(k)}${v==='rem'&&nRem?`<span class="badge">${nRem}</span>`:''}</button>`).join('');
  $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});
  $('fab').style.display=view==='rem'&&cars.length?'':'none';
@@ -387,10 +389,10 @@ function openFilter(){
 
 /* ================= log ================= */
 function vLog(){
- if(cars.length&&sub==='cmp')return vCmp();if(cars.length&&sub==='ins')return vIns();
+ if(cars.length&&sub==='cmp')return vCmp();if(cars.length&&sub==='ins')return vIns();if(cars.length&&sub==='vd')return vVd();
  if(!cars.length){$('main').innerHTML=`<div class="empty"><span class="big">🚗</span>${t('needCar')}<br><br><button class="btn" id="goS">${t('goSet')}</button></div>${folderBanner()}`;$('goS').onclick=()=>{view='set';render()};bindBanner();return}
  const ac=activeChips();
- const cr=recsOf(carF),car=cars.find(c=>c.id===carF),lastR=[...cr].sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0],due=reminders().filter(x=>x.st!=='ok').length+insReminders().filter(x=>x.st!=='ok').length;
+ const cr=recsOf(carF),car=cars.find(c=>c.id===carF),lastR=[...cr].sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0],due=reminders().filter(x=>x.st!=='ok').length+insReminders().filter(x=>x.st!=='ok').length+licReminders().filter(x=>x.st!=='ok').length;
  $('main').innerHTML=`${folderBanner()}${carHead()}<div class="kpis" style="grid-template-columns:repeat(2,1fr)">
   <div class="kpi"><div class="muted">${t('sLastKm')}</div><div class="v ltr" style="font-size:20px">${curKm(carF)?fmtN(curKm(carF)):t('none')}</div></div>
   <div class="kpi"><div class="muted">${t('sTotal')} (${t('cur')})</div><div class="v ltr" style="font-size:20px">${fmtN(cr.reduce((a,r)=>a+(+r.cost||0),0))||0}</div></div>
@@ -537,7 +539,7 @@ function carHead(){const c=cars.find(x=>x.id===carF);if(!c)return'';const oc=(c.
   <div id="cImg" style="width:84px;height:60px;border-radius:10px;background:var(--pri2);flex:none;display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden;cursor:pointer">🚗</div>
   <div style="flex:1;min-width:0"><div style="font-weight:bold;font-size:17px">${esc(c.name)}</div><div class="muted">${[c.brand,c.model,c.year].filter(Boolean).map(esc).join(' · ')}${c.plate?` · 🔖 ${esc(c.plate)}`:''}</div>${c.notes?`<div class="muted" style="margin-top:3px;white-space:pre-wrap">📝 ${esc(c.notes)}</div>`:''}</div>
   <button class="mini" id="bEdCar" style="width:auto;padding:0 10px;height:34px">${t('editCar')}</button></div>
- <div class="seg">${[['svc','tSvc',recsOf(carF).length],['cmp','tCmp',oc],['ins','tIns',(c.insurance||[]).length]].map(([k,l,n])=>`<button data-sub="${k}" class="${sub===k?'on':''}">${t(l)}${n?` <span class="cnt">${n}</span>`:''}</button>`).join('')}</div>`}
+ <div class="seg">${[['svc','tSvc',recsOf(carF).length],['cmp','tCmp',oc],['ins','tIns',(c.insurance||[]).length],['vd','tVd',0]].map(([k,l,n])=>`<button data-sub="${k}" class="${sub===k?'on':''}">${t(l)}${n?` <span class="cnt">${n}</span>`:''}</button>`).join('')}</div>`}
 async function bindCarHead(){const c=cars.find(x=>x.id===carF);if(!c)return;
  $('bEdCar').onclick=async()=>{const v=await carForm(c);if(v){await applyCar(c,v);render()}};
  document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{sub=b.dataset.sub;localStorage.setItem('cm_sub',sub);render()});
@@ -617,6 +619,40 @@ async function insForm(x){const c=carObj();const isNew=!x;const last=(c.insuranc
 function insReminders(){const out=[];for(const c of cars){if(c.id!==carF)continue;const cur=(c.insurance||[]).slice().sort((a,b)=>(b.end||'').localeCompare(a.end||''))[0];if(!cur||!cur.end)continue;
  const d=daysTo(cur.end);out.push({ins:cur,car:c,st:d<0?'over':d<=30?'due':'ok',score:d*30,bits:[d<0?t('insOver',{n:-d}):t('insLeft',{n:d})]})}return out}
 
+/* ================= vehicle data ================= */
+const VD_COMPUTED=/^(today|days|average\s*\/\s*day.*|monthly average)$/i;
+const VD_DATE=/(date|expir|تاريخ|انتهاء)/i;
+const VD_DEFAULTS=['Engine Code','Purchase Date','Odometer','Licence Expiration','VIN','Color','Front Tyres','Rear Tyres','Wiper Blades'];
+const vdGet=(c,re)=>((c.vdata||[]).find(x=>re.test(x.k))||{}).v;
+function vdStats(c){const pd=vdGet(c,/purchase|شراء/i);const odoF=num(vdGet(c,/^odometer|عداد/i));const odo=Math.max(+odoF||0,curKm(c.id)||0);
+ const days=pd&&/^\d{4}-\d{2}-\d{2}$/.test(pd)?Math.max(0,-daysTo(pd)):null;
+ return{days,odo,perDay:days&&odo?odo/days:null,perMonth:days&&odo?odo/days*30:null}}
+const vdShow=(k,v)=>VD_DATE.test(k)&&/^\d{4}-\d{2}-\d{2}$/.test(String(v))?`<span class="ltr">${fmtD(v)}</span>`:typeof v==='number'?`<span class="ltr">${fmtN(v)}</span>`:esc(v);
+function vVd(){const c=carObj();const st=vdStats(c);const list=(c.vdata||[]).filter(x=>x.k);
+ const kp=(l,v)=>`<div class="kpi"><div class="muted">${l}</div><div class="v ltr" style="font-size:20px">${v??t('none')}</div></div>`;
+ $('main').innerHTML=folderBanner()+carHead()+`<div class="kpis">${kp(t('vdOdo'),st.odo?fmtN(st.odo)+' '+t('km_u'):null)}${kp(t('vdDays'),st.days!=null?fmtN(st.days):null)}${kp(t('vdAvgD'),st.perDay!=null?fmtN(Math.round(st.perDay*10)/10):null)}${kp(t('vdAvgM'),st.perMonth!=null?fmtN(Math.round(st.perMonth)):null)}</div>
+  <button class="btn wide" id="bVdE" style="padding:13px;margin-bottom:10px">${t('vdEdit')}</button>
+  ${list.length?`<div class="card">${list.map(x=>`<div class="li"><div class="row sp" style="flex-wrap:nowrap;align-items:flex-start"><span class="muted" style="min-width:38%">${esc(x.k)}</span><b style="text-align:end;word-break:break-word">${vdShow(x.k,x.v)}</b></div>${x.note?`<div class="muted" style="margin-top:3px">📝 ${esc(x.note)}</div>`:''}</div>`).join('')}</div>`
+  :`<div class="empty"><span class="big">🚗</span>${t('vdNone')}</div>`}`;
+ bindBanner();bindCarHead();$('bVdE').onclick=()=>vdForm()}
+function vdForm(){const c=carObj();let rows=(c.vdata||[]).map(x=>({...x}));if(!rows.length)rows=VD_DEFAULTS.map(k=>({k,v:'',note:''}));
+ const s=sheet('🚗 '+t('vdT'),`<div id="vdr"></div><button class="btn sec sm" id="vdAdd" style="margin-top:6px">${t('vdAdd')}</button>
+  <div class="hint" style="margin-top:10px">${t('vdQuick')}</div><div class="qk" id="vdQ"></div>`,
+  `<button class="btn sec" data-a="c">${t('cancel')}</button><button class="btn" data-a="s">${t('save')}</button>`);
+ const read=()=>{s.el.querySelectorAll('.vdrow').forEach((el,i)=>{const g=n=>el.querySelector(`[data-f=${n}]`).value;rows[i]={k:g('k').trim(),v:g('v').trim(),note:g('n').trim()}})};
+ const draw=()=>{s.$('#vdr').innerHTML=rows.map((x,i)=>`<div class="vdrow itm card" style="background:#f7f9fb;box-shadow:none;border:1px solid var(--bd);padding:8px;margin-bottom:8px">
+   <div class="row" style="flex-wrap:nowrap"><input data-f="k" value="${esc(x.k)}" placeholder="${t('vdField')}" style="font-weight:bold"><button class="x" data-rm="${i}">✕</button></div>
+   <input data-f="v" ${VD_DATE.test(x.k)?'type="date"':''} value="${esc(x.v)}" placeholder="${t('vdValue')}" style="margin-top:6px">
+   <input data-f="n" value="${esc(x.note||'')}" placeholder="📝 ${t('vdNote')}" style="margin-top:6px"></div>`).join('');
+  s.el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{read();rows.splice(+b.dataset.rm,1);draw()});
+  s.$('#vdQ').innerHTML=VD_DEFAULTS.filter(k=>!rows.some(r=>norm(r.k)===norm(k))).map(k=>`<button data-q="${esc(k)}">${esc(k)}</button>`).join('');
+  s.el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{read();rows.push({k:b.dataset.q,v:'',note:''});draw()})};
+ draw();s.$('#vdAdd').onclick=()=>{read();rows.push({k:'',v:'',note:''});draw();const l=s.el.querySelectorAll('.vdrow [data-f=k]');l[l.length-1].focus()};
+ s.$('[data-a=c]').onclick=s.close;
+ s.$('[data-a=s]').onclick=async()=>{read();c.vdata=rows.filter(x=>x.k).map(x=>({...x,v:/^\d+(\.\d+)?$/.test(x.v)?Number(x.v):x.v}));await saveCar(c);s.close();toast(t('saved'));render()}}
+function licReminders(){const c=carObj();if(!c)return[];const x=(c.vdata||[]).find(x=>/licen|رخصة/i.test(x.k)&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.v)));if(!x)return[];
+ const d=daysTo(x.v);return[{lic:x.v,st:d<0?'over':d<=30?'due':'ok',bits:[d<0?t('insOver',{n:-d}):t('insLeft',{n:d})]}]}
+
 /* ================= reminders ================= */
 function reminders(){const latest={};
  for(const r of recs){const k=r.carId+'|'+norm(r.desc);const p=latest[k];if(!p||(r.date||'')>(p.date||'')||((r.date||'')===(p.date||'')&&(+r.km||0)>(+p.km||0)))latest[k]=r}
@@ -626,16 +662,17 @@ function reminders(){const latest={};
   if(r.nextKm!==''){const left=r.nextKm-curKm(r.carId);score=Math.min(score,left);if(left<0){st='over';bits.push(t('kmOver',{n:fmtN(-left)}))}else{if(left<=1000&&st!=='over')st='due';bits.push(t('kmLeft',{n:fmtN(left)}))}}
   out.push({r,st,bits,score})}
  const rk={over:0,due:1,ok:2};return out.sort((a,b)=>rk[a.st]-rk[b.st]||a.score-b.score)}
-function vRem(){const rs=reminders();const ir=insReminders();const oc=((carObj()||{}).complaints||[]).filter(x=>x.status!=='done');
+function vRem(){const rs=reminders();const ir=insReminders();const lr=licReminders();const oc=((carObj()||{}).complaints||[]).filter(x=>x.status!=='done');
  $('main').innerHTML=folderBanner()+ir.map(x=>`<div class="rem ${x.st}" id="remIns"><div class="av">🛡</div><div style="flex:1;min-width:0"><div class="row sp"><b>${t('insRem')} — ${esc(x.ins.company||'')}</b><span class="pill">${t(x.st==='over'?'overdue':x.st==='due'?'dueSoon':'ok')}</span></div><div style="font-size:14px;margin-top:3px">${t('insEnds')}: <span class="ltr">${fmtD(x.ins.end)}</span> · ${x.bits[0]}</div></div></div>`).join('')
+ +lr.map(x=>`<div class="rem ${x.st}" id="remLic"><div class="av">🪪</div><div style="flex:1;min-width:0"><div class="row sp"><b>${t('licRem')}</b><span class="pill">${t(x.st==='over'?'overdue':x.st==='due'?'dueSoon':'ok')}</span></div><div style="font-size:14px;margin-top:3px">${t('licEnds')}: <span class="ltr">${fmtD(x.lic)}</span> · ${x.bits[0]}</div></div></div>`).join('')
  +(oc.length?`<div class="rem over" id="remCmp"><div class="av">⚠️</div><div style="flex:1"><b>${t('openCmp',{n:oc.length})}</b><div class="muted">${oc.slice(0,3).map(x=>esc(x.text)).join(' · ')}</div></div></div>`:'')
  +(rs.length?rs.map(x=>`<div class="rem ${x.st}" data-id="${x.r.id}"><div class="av">${ico(x.r.desc)}</div><div style="flex:1;min-width:0">
   <div class="row sp"><b>${esc(x.r.desc)}</b><span class="pill">${t(x.st==='over'?'overdue':x.st==='due'?'dueSoon':'ok')}</span></div>
   <div style="font-size:14px;margin-top:3px">${x.bits.join(' · ')}</div>${x.r.nextNotes?`<div style="font-size:14px;margin-top:3px">📝 ${esc(x.r.nextNotes)}</div>`:''}
   <div class="muted" style="margin-top:2px">${cars.length>1&&carF==='all'?`<span class="tag">${esc(carName(x.r.carId))}</span> `:''}${t('lastDone')}: <span class="ltr">${fmtD(x.r.date)}</span>${x.r.km!==''?` · <span class="ltr">${fmtN(x.r.km)}</span> ${t('km_u')}`:''}</div></div></div>`).join('')
-  :(ir.length||oc.length?'':`<div class="empty"><span class="big">🔔</span>${t('noRem').replace(/\n/g,'<br>')}</div>`));
+  :(ir.length||oc.length||lr.length?'':`<div class="empty"><span class="big">🔔</span>${t('noRem').replace(/\n/g,'<br>')}</div>`));
  bindBanner();document.querySelectorAll('.rem[data-id]').forEach(e=>e.onclick=()=>openDetail(recs.find(r=>r.id===e.dataset.id)));
- if($('remIns'))$('remIns').onclick=()=>{view='log';sub='ins';render()};if($('remCmp'))$('remCmp').onclick=()=>{view='log';sub='cmp';cmpF='open';render()}}
+ if($('remIns'))$('remIns').onclick=()=>{view='log';sub='ins';render()};if($('remLic'))$('remLic').onclick=()=>{view='log';sub='vd';render()};if($('remCmp'))$('remCmp').onclick=()=>{view='log';sub='cmp';cmpF='open';render()}}
 
 /* ================= costs ================= */
 function vCost(){
@@ -684,22 +721,25 @@ function buildXlsx(sheets){const used=new Set();sheets=sheets.map(s=>({...s,name
  ['xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F4C81"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
  ...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,wsXml(s.rows,s.widths||FW,lang==='ar')])];
  return zipStore(files)}
-const SPECIAL=/^(complaints|الشكاوى|insurance|التأمين|car info|بيانات السيارة)$/i;
+const SPECIAL=/^(complaints|الشكاوى|insurance|التأمين|car info|بيانات السيارة|vehicle data|بيانات المركبة)$/i;
 const CMPH=['Date','KM','Complaint','Place','Status','Solution','Solved date','ID'];
 const INSH=['Company','Policy No.','Start date','Renewal date','Amount paid','Contact person','Phone 1','Phone 2','Coverage / notes','Photos','ID'];
 function cmpRows(c){return[CMPH,...(c.complaints||[]).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(x=>[{d:serial(x.date)},x.km,x.text,x.place||'',x.status==='done'?'Solved':'Open',x.solution||'',{d:serial(x.solvedDate)},x.id])]}
 function insRows(c){return[INSH,...(c.insurance||[]).slice().sort((a,b)=>(a.end||'').localeCompare(b.end||'')).map(x=>[x.company||'',x.policyNo||'',{d:serial(x.start)},{d:serial(x.end)},x.amount,x.contact||'',x.phone||'',x.phone2||'',x.coverage||'',(x.photoIds||[]).join(', '),x.id])]}
 function infoRows(c){return[['Field','Value'],['Name',c.name||''],['Brand',c.brand||''],['Model',c.model||''],['Year',c.year??''],['Plate',c.plate||''],['Notes',c.notes||''],['Photo',c.photo||'']]}
-const carXlsx=id=>{const c=cars.find(x=>x.id===id)||{};return buildXlsx([{name:'Maintenance',rows:carRows(id)},{name:'Complaints',rows:cmpRows(c),widths:[12,9,46,18,10,42,12,14]},{name:'Insurance',rows:insRows(c),widths:[22,20,12,12,12,20,16,16,40,30,14]},{name:'Car info',rows:infoRows(c),widths:[14,40]}])};
+function vdRows(c){const st=vdStats(c);const out=(c.vdata||[]).filter(x=>x.k).map(x=>[x.k,VD_DATE.test(x.k)&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.v))?{d:serial(x.v)}:x.v,x.note||'']);
+ out.push(['Today',{d:serial(today())},''],['Days',st.days??'',''],['Average/Day / KM',st.perDay!=null?Math.round(st.perDay*100)/100:'',''],['Monthly Average',st.perMonth!=null?Math.round(st.perMonth*100)/100:'','']);return out}
+const carXlsx=id=>{const c=cars.find(x=>x.id===id)||{};return buildXlsx([{name:'Maintenance',rows:carRows(id)},{name:'Complaints',rows:cmpRows(c),widths:[12,9,46,18,10,42,12,14]},{name:'Insurance',rows:insRows(c),widths:[22,20,12,12,12,20,16,16,40,30,14]},{name:'Car info',rows:infoRows(c),widths:[14,40]},{name:'Vehicle Data',rows:vdRows(c),widths:[24,34,60]}])};
 function hmap(head,keys){const h=head.map(norm);const m={};keys.forEach((k,i)=>{const j=h.indexOf(norm(k));if(j>=0)m[i]=j});return m}
 function parseExtras(sheets){const ex={};const S=v=>String(v??'').trim();
- const cs=sheets.find(s=>/^(complaints|الشكاوى)$/i.test(s.name));if(cs&&cs.rows.length){const m=hmap(cs.rows[0],CMPH);const g=(r,i)=>m[i]===undefined?'':(r[m[i]]??'');
+ const cs=sheets.find(s=>/^(complaints|الشكاوى)$/i.test(s.name));if(cs&&cs.rows.length>1){const m=hmap(cs.rows[0],CMPH);const g=(r,i)=>m[i]===undefined?'':(r[m[i]]??'');
   ex.complaints=cs.rows.slice(1).map(r=>({date:toISODate(g(r,0)),km:num(g(r,1)),text:S(g(r,2)),place:S(g(r,3)),status:/solv|done|اتحل/i.test(S(g(r,4)))?'done':'open',solution:S(g(r,5)),solvedDate:toISODate(g(r,6)),id:S(g(r,7))||uid()})).filter(x=>x.text)}
- const is=sheets.find(s=>/^(insurance|التأمين)$/i.test(s.name));if(is&&is.rows.length){const m=hmap(is.rows[0],INSH);const g=(r,i)=>m[i]===undefined?'':(r[m[i]]??'');
+ const is=sheets.find(s=>/^(insurance|التأمين)$/i.test(s.name));if(is&&is.rows.length>1){const m=hmap(is.rows[0],INSH);const g=(r,i)=>m[i]===undefined?'':(r[m[i]]??'');
   ex.insurance=is.rows.slice(1).map(r=>({company:S(g(r,0)),policyNo:S(g(r,1)),start:toISODate(g(r,2)),end:toISODate(g(r,3)),amount:num(g(r,4)),contact:S(g(r,5)),phone:S(g(r,6)),phone2:S(g(r,7)),coverage:S(g(r,8)),photoIds:S(g(r,9)).split(/[,،;]/).map(x=>x.trim()).filter(Boolean),id:S(g(r,10))||uid()})).filter(x=>x.company||x.policyNo||x.end)}
+ const vs=sheets.find(s=>/^(vehicle data|بيانات المركبة)$/i.test(s.name));if(vs){const xs=[];for(const r of vs.rows){const k=S(r[0]);if(!k||VD_COMPUTED.test(k))continue;let v=r[1]??'';if(VD_DATE.test(k)&&typeof v==='number')v=toISODate(v);else if(typeof v==='string')v=v.replace(/\u00a0/g,' ').trim();let note=S(r[2]);if(/^description$/i.test(note))note='';xs.push({k,v,note})}ex.vdata=xs}
  const fs=sheets.find(s=>/^(car info|بيانات السيارة)$/i.test(s.name));if(fs){const o={};for(const r of fs.rows.slice(1))o[norm(r[0])]=r[1];ex.info={brand:S(o.brand),model:S(o.model),year:num(o.year),plate:S(o.plate),notes:S(o.notes),photo:S(o.photo)}}
  return ex}
-function applyExtras(c,ex){if(ex.complaints)c.complaints=ex.complaints;if(ex.insurance)c.insurance=ex.insurance;if(ex.info)for(const k in ex.info)if(ex.info[k]!==''&&ex.info[k]!=null)c[k]=ex.info[k];return c}
+function applyExtras(c,ex){if(ex.vdata)c.vdata=ex.vdata;if(ex.complaints)c.complaints=ex.complaints;if(ex.insurance)c.insurance=ex.insurance;if(ex.info)for(const k in ex.info)if(ex.info[k]!==''&&ex.info[k]!=null)c[k]=ex.info[k];return c}
 function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`}
 
 /* ================= Excel files: read ================= */
@@ -736,7 +776,7 @@ function rowsToRecs(rows){if(rows.length<2)return null;const head=rows[0].map(no
  for(const r of rows.slice(1)){let date=toISODate(g(r,'date'));const kmRaw=g(r,'km'),km=num(kmRaw),desc=S(g(r,'desc')),pn=S(g(r,'pn')),place=S(g(r,'place')),cost=num(g(r,'cost')),rem=S(g(r,'rem'));
   let qty=num(g(r,'qty')),price=num(g(r,'price'));const value=num(g(r,'value'));if(price===''&&value!==''&&value!==0){price=value;if(qty==='')qty=1}
   const hasItem=!!(desc||pn||(price!==''&&price!==0));
-  if(!date&&!hasItem&&!place&&cost===''&&!rem)continue;
+  if(!date&&!hasItem&&!place&&(cost===''||cost===0)&&!rem)continue;
   const item=hasItem?{desc,qty,price,pn,rem}:null;
   if(date||!cur||place||cost!==''){
    let title=desc;if(!title&&typeof kmRaw==='string'&&km===''&&S(kmRaw))title=/purch/i.test(kmRaw)?t('purchased'):S(kmRaw);
@@ -755,16 +795,16 @@ function rowsToRecs(rows){if(rows.length<2)return null;const head=rows[0].map(no
 function pickFile(accept){return new Promise(res=>{const fi=$('fileXlsx');fi.accept=accept||'';fi.onchange=e=>{const f=e.target.files[0];e.target.value='';res(f||null)};fi.click()})}
 async function parseForImport(f){toast(t('reading',{f:f.name}),8000);let sheets;try{sheets=await readAnyFile(f)}catch(err){toast(t('importErr')+err.message,5000);return null}
  const extras=parseExtras(sheets);sheets=sheets.filter(s=>!SPECIAL.test(s.name)).map(s=>({...s,p:rowsToRecs(s.rows)})).filter(s=>s.p&&s.p.list.length);
- if(!sheets.length){toast(t('noRows'),5000);return null}
+ if(!sheets.length){if(Object.keys(extras).length)return{name:'',p:{list:[],hasId:false,hasCar:false},extras};toast(t('noRows'),5000);return null}
  let s=sheets[0];if(sheets.length>1){const i=await ask(t('impT'),t('impSheet'),sheets.map((x,i)=>[i,`📄 ${x.name} (${x.p.list.length})`,'sec']));if(i==null)return null;s=sheets[i]}
  s.extras=extras;return s}
 async function importIntoCar(carId,f){try{await importIntoCar0(carId,f)}catch(e){toast(t('importErr')+(e.message||e),8000)}}
 async function importIntoCar0(carId,f){
  f=f||await pickFile();if(!f)return;const s=await parseForImport(f);if(!s)return;const c=cars.find(x=>x.id===carId);
  const has=recsOf(carId).length;
- let mode='add';if(has){mode=await ask(t('impT'),t('impInto',{f:esc(f.name),n:s.p.list.length,c:esc(c.name)})+(s.p.hasCar?`<br><span class="muted">${t('carCol')}</span>`:''),[['add',t('impAdd')],['rep',t('impRep'),'sec'],[null,t('cancel'),'sec']]);if(!mode)return}
- await saveImported(carId,s.p.list,mode);if(mode==='rep'||!has){const cc=cars.find(x=>x.id===carId);if(cc&&Object.keys(s.extras||{}).length){applyExtras(cc,s.extras);await put('cars',cc);await load();markDirty(carId)}}
- toast(mode==='rep'||!has?t('replaced',{n:s.p.list.length,c:c.name}):t('imported',lastImp),4000);render()}
+ let mode='add';if(has&&s.p.list.length){mode=await ask(t('impT'),t('impInto',{f:esc(f.name),n:s.p.list.length,c:esc(c.name)})+(s.p.hasCar?`<br><span class="muted">${t('carCol')}</span>`:''),[['add',t('impAdd')],['rep',t('impRep'),'sec'],[null,t('cancel'),'sec']]);if(!mode)return}
+ if(s.p.list.length)await saveImported(carId,s.p.list,mode);{const cc=cars.find(x=>x.id===carId);const ex=mode==='rep'||!has?s.extras:{vdata:(s.extras||{}).vdata};if(cc&&ex&&Object.values(ex).some(Boolean)){applyExtras(cc,ex);cc.updated=Date.now();await put('cars',cc);await load();markDirty(carId)}}
+ toast(!s.p.list.length?t('saved'):mode==='rep'||!has?t('replaced',{n:s.p.list.length,c:c.name}):t('imported',lastImp),4000);render()}
 let lastImp={a:0,u:0,s:0};
 async function saveImported(carId,list,mode){let a=0,u=0,s=0;
  if(mode==='rep'){for(const r of recsOf(carId))await tomb('records',r);await load()}
@@ -804,7 +844,7 @@ async function addCarFromFile0(){const f=await pickFile();if(!f)return;const s=a
  const def=f.name.replace(/\.(xlsx|xls|csv)$/i,'');let name=cars.some(c=>norm(c.name)===norm(def))?'':def;
  toast(`📄 ${f.name} — ${t('recsOf',{n:s.p.list.length})}`,4000);const v=await carForm({name},t('addCarX'));
  if(!v)return;const c=await applyCar(applyExtras({id:uid()},{...s.extras,info:undefined}),v);
- await saveImported(c.id,s.p.list.map(x=>({...x,id:''})),'rep');carF=c.id;localStorage.setItem('cm_car',carF);toast(t('replaced',{n:s.p.list.length,c:c.name}),4000);render()}
+ if(s.p.list.length)await saveImported(c.id,s.p.list.map(x=>({...x,id:''})),'rep');carF=c.id;localStorage.setItem('cm_car',carF);toast(s.p.list.length?t('replaced',{n:s.p.list.length,c:c.name}):t('saved'),4000);render()}
 
 /* ================= folder of Excel files (computer) ================= */
 const hasDir='showDirectoryPicker' in window;
@@ -827,7 +867,7 @@ async function getPhoto(k){let v=await getOne('photos',k);if(v)return v;if(dir&&
  if(SY.url&&navigator.onLine){try{const r=await api({action:'getPhoto',id:k});if(r.data){applying=true;await put('photos',r.data,k);applying=false;writePhotoFile(k,r.data);return r.data}}catch(e){applying=false}}return null}
 async function loadFolder(quiet){let n=0;const seen=new Set();
  for await(const[name,h]of dir.entries()){if(h.kind!=='file'||!/\.xlsx$/i.test(name)||name.startsWith('~$')||name.startsWith('_'))continue;
-  try{const file=await h.getFile();const sheets=await readXlsxAll(await file.arrayBuffer());const p=sheets.filter(s=>!SPECIAL.test(s.name)).map(s=>rowsToRecs(s.rows)).find(Boolean);if(!p)continue;const ex=parseExtras(sheets);
+  try{const file=await h.getFile();const sheets=await readXlsxAll(await file.arrayBuffer());const p=sheets.filter(s=>!SPECIAL.test(s.name)).map(s=>rowsToRecs(s.rows)).find(Boolean)||(sheets.some(s=>SPECIAL.test(s.name))?{list:[],hasId:true,hasCar:false}:null);if(!p)continue;const ex=parseExtras(sheets);
    const cname=name.replace(/\.xlsx$/i,'');let cid=Object.keys(fileMeta).find(id=>fileMeta[id].name===name&&cars.some(c=>c.id===id));
    let car=cid?cars.find(c=>c.id===cid):cars.find(c=>norm(fileSafe(c.name))===norm(cname));
    let isNew=false;if(!car){car={id:uid(),name:cname,plate:'',updated:Date.now()};cars.push(car);isNew=true}
